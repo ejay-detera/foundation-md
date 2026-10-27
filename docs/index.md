@@ -1,0 +1,147 @@
+# Documentation Index: [PROJECT_NAME]
+
+**Project:** [PROJECT_NAME] — [PROJECT_TAGLINE]
+**Date:** [DATE]
+**Version:** 1.0
+**Owner:** [TEAM_NAME]
+**Status:** Active
+**Lifecycle stage:** [Concept / Build / Pilot / Production]. Set in [`foundation.md`](foundation.md) §0
+**Source of truth:** [`foundation.md`](foundation.md)
+
+---
+
+## 1. Start Here
+
+[`foundation.md`](foundation.md) is the **canonical source of truth**. Any developer or AI agent confirming a product fact reads it first. If a document here conflicts with it, resolve the conflict in `foundation.md`, then propagate.
+
+`docs/` is the **first place to look** for context, before reading code and before asking. AI agents also follow [`grounding.md`](grounding.md): cite evidence, never invent.
+
+---
+
+## 2. Documentation Suite
+
+Read in this order.
+
+### 2.1 Core
+
+| # | Document | File | What it answers |
+|---:|---|---|---|
+| 1 | Foundation | [foundation.md](foundation.md) | Why this exists, what it is, identity, workflow, lifecycle stage, active modules, open decisions |
+| 2 | BRD | [brd.md](brd.md) | Business problem, roles, requirements with status, compliance, risk register, metrics |
+| 3 | BPD | [bpd.md](bpd.md) | Commercial readiness, customers, **business model (canonical)**, go-to-market sequence |
+| 4 | PRD | [prd.md](prd.md) | Personas, features, user stories, non-goals, **roadmap (canonical)** |
+| 5 | SAD | [sad.md](sad.md) | Architecture, **tech stack (canonical)**, communication, quality attributes |
+| 6 | SDD | [sdd.md](sdd.md) | Subsystems, data flow, configuration, error handling |
+| 7 | DSD | [dsd.md](dsd.md) | Design tokens, components, navigation, accessibility |
+| 8 | Flow | [flow.md](flow.md) | Honest status map: what works, what is gated or simulated, what is planned |
+| 9 | Build | [build.md](build.md) | Setup, commands, guardrails, known issues, Definition of Done |
+| 10 | Sprint | [sprint.md](sprint.md) | **Use for anything sprint-related.** Stories with acceptance criteria and traces |
+
+### 2.2 Engineering reference
+
+| Document | File | What it answers |
+|---|---|---|
+| Data model | [data-model.md](data-model.md) | Entities, fields, states, invariants, retention, migrations |
+| API | [api.md](api.md) | Endpoints, conventions, error catalog |
+| Security | [security.md](security.md) | Assets, trust boundaries, threat model, permission matrix, review status |
+| Test plan | [test-plan.md](test-plan.md) | Test levels, requirement-to-test traceability, quality gates |
+| Ops | [ops.md](ops.md) | Environments, deploy, rollback, monitoring, recovery, incidents |
+
+### 2.3 Grounding and decisions
+
+| Document | File | What it answers |
+|---|---|---|
+| Grounding protocol | [grounding.md](grounding.md) | Evidence hierarchy, **status vocabulary (canonical)**, prohibitions, stop-and-ask rules |
+| Evidence registers | [evidence.md](evidence.md) | Sources, claims ledger, assumptions, pinned versions, named entities |
+| Glossary | [glossary.md](glossary.md) | One term, one meaning; roles and states |
+| ADRs | [adr/README.md](adr/README.md) | Decisions made, options rejected, why |
+
+### 2.4 Optional modules
+
+Activated in [`foundation.md`](foundation.md) §0. Delete inactive ones from your copy.
+
+| Module | File |
+|---|---|
+| Payments and ledger | [modules/payments-ledger.md](modules/payments-ledger.md) |
+| Mobile client | [modules/mobile-client.md](modules/mobile-client.md) |
+| AI component | [modules/ai-component.md](modules/ai-component.md) |
+
+### 2.5 Repository documents
+
+| Document | File | Purpose |
+|---|---|---|
+| Repository readme | [../README.md](../README.md) | Orientation |
+| Agent rules | [../AGENTS.md](../AGENTS.md) | Operating rules for AI agents and developers |
+
+---
+
+## 3. Who Owns Which Fact
+
+Write each fact once, in its owner. Everywhere else, link. Duplicates drift.
+
+| Fact | Owner | Other docs |
+|---|---|---|
+| Product identity, value proposition, scope | foundation | Link only |
+| Open decisions | foundation §14 | Answers live in [ADRs](adr/README.md) |
+| Competitive comparison | foundation §11 | BRD §9 links |
+| Goal alignment | foundation §12 | BRD §12 links |
+| Business model, pricing | bpd §4 | foundation, BRD, PRD link |
+| Compliance posture | brd §10.1 | BPD links |
+| Risk register | brd §10.2 | BPD §8.2 holds commercial risks only |
+| Roles | brd §4 and [glossary](glossary.md) §2 | PRD gives jobs; BPD gives offering |
+| Roadmap | prd §9 | Flow shows status; SAD shows architecture impact |
+| Product user stories | prd §4 | Sprint cites US IDs |
+| Tech stack and versions | sad §2 and [evidence](evidence.md) §5 | BRD links |
+| Feature status | flow | Everyone else links |
+| Schema | `[MIGRATIONS_PATH]` (code), derived in data-model | SDD links |
+| Endpoints | contract and code, indexed in api | SDD links |
+| Status marks | [grounding](grounding.md) §3 | Never redefine |
+
+---
+
+## 4. Conventions
+
+- **Status marks, evidence labels:** defined only in [`grounding.md`](grounding.md) §3.
+- **Placeholders:** `[UPPER_SNAKE_CASE]`. `TBD` and `Not stated` stay as written when genuinely undecided.
+- **IDs:** `BR-NN` requirement, `US-NN` product story, `[PREFIX]-NN` sprint story, `T-NNN` test, `API-NN` endpoint, `T-NN` threat (security), `RB-NN` runbook, `ADR-NNNN`, `S-/C-/A-/R-NN` evidence rows.
+- **Section references:** `file.md §N`. Renumbering a section requires a link check.
+
+---
+
+## 5. Platform Summary — As Built
+
+```
+[PROJECT_NAME] — [OPERATING_BOUNDARY]
+
+  CLIENT:    [CLIENT_TYPE], [N] role surface(s)
+             ([ROLE_1]) [CAPABILITIES]   ([ROLE_2]) [CAPABILITIES]
+  BACKEND:   [BACKEND_LAYER] — [KEY_ARCHITECTURAL_INVARIANT]
+  DATA:      [DATA_LAYER] — [DATA_CONTROLS_SUMMARY]
+  EXTERNAL:  [SERVICE_1] ............ [STATUS]
+             [SERVICE_2] ............ [STATUS]
+```
+
+**Not implemented:** [LIST]. **Simulated:** [LIST]. **Deployed:** [STATUS]. **Out of scope:** [LIST].
+
+---
+
+## 6. Change Log
+
+| Date | Change | Documents |
+|---|---|---|
+| [DATE] | Initial documentation suite created. | All |
+
+---
+
+## 7. Health Check
+
+- [ ] `foundation.md` is named as source of truth in every suite document
+- [ ] Lifecycle stage and active modules are set in `foundation.md` §0
+- [ ] Every feature claim carries a status mark from `grounding.md`; every ✅ names a test or command
+- [ ] No fact is written in two places (§3)
+- [ ] Every number is in the claims ledger or marked `Not validated` / `TBD`
+- [ ] Every named entity is in the entity register as a prospective target or with a dated agreement
+- [ ] Each `foundation.md` §14 question is Open or links an ADR
+- [ ] Known issues and doc drift are in `build.md` §8
+- [ ] Every story in progress has a Developer and Traces
+- [ ] Inactive modules are deleted from this copy; all relative links resolve
