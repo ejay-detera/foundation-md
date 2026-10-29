@@ -33,6 +33,18 @@
 
 **Avoid:** dense grids on small screens; color as the only signal; motion that competes with reading; ambiguity about whether something is real.
 
+### 1.1 Craft Floor & Anti-Patterns (The Don'ts)
+
+Base design standard follows the **`impeccable`** craft floor. The following anti-patterns are strictly banned across all surfaces:
+
+- **No pill badges:** Do not use pill-shaped containers for status, tags, or badges.
+- **No monospace as UI typography:** Monospace is reserved exclusively for raw code, cryptohashes, and precise tabular measurement. Never use monospace as an aesthetic "technical" costume for headings, labels, or body text.
+- **No random `FIG//` markers:** Ban fake Figma annotation stamps, blueprint framing artifacts, or pseudotechnical label prefixes (`FIG//01`, `MODULE_0X`).
+- **No gradients:** Ban gradient text, colored gradient borders, and arbitrary multi-stop gradient background cards. Emphasis comes from size, weight, and hierarchy.
+- **No glassmorphism:** Ban frosted glass, arbitrary backdrop blur, and semi-transparent milky cards. Use crisp, deliberate surface fills.
+- **No emoji as icons:** Never use unicode emoji or glyphs as interface icons. Use a coherent, dedicated vector icon set or authored SVGs with uniform stroke weight and optical balance.
+- **No typical AI design tropes:** Ban ambient neon/purple glows, AI sparkles/glitter ornaments, floating cards with arbitrary icons, and generic hero-metric cards (large number + small label + accent ring) standing in for actual product structure.
+
 ---
 
 ## 2. Design Tokens
@@ -80,7 +92,7 @@ Faces: [PRIMARY_FONT] weights [WEIGHTS]. Display face: [DISPLAY_FONT or none], l
 | Labels, buttons | [PRIMARY_FONT] | [WEIGHT] |
 | Numerals and amounts | [PRIMARY_FONT] | [WEIGHT] |
 
-Use the display face for brand expression only. Never for body copy, numerals, or text a user reads under stress.
+Use the display face for brand expression only. Never for body copy, numerals, or text a user reads under stress. Never use monospace for general UI, body copy, or headings (reserve strictly for raw code, cryptohashes, and precise data).
 
 ### 2.5 Elevation
 
@@ -124,9 +136,12 @@ Structural rules are enforced by `AGENTS.md`.
 
 Minimum target [SIZE]. High-impact submits show an in-flight state and cannot be double-submitted.
 
-### 4.3 Inputs, cards
+### 4.3 Inputs, cards, forms
 
 Inputs: validation message below the field; never color-only errors. Cards: [RADIUS], [FILL], [PADDING_TOKEN].
+
+**Form tooling (JavaScript / TypeScript frontend):**
+- Use **FormKit** (`@formkit`) for structured form composition, schema-driven forms, accessibility attributes, and robust validation handling.
 
 ### 4.4 Status representation
 
@@ -159,16 +174,25 @@ Every status pairs a **label** with a **shape or icon**, never color alone. Stat
 
 ## 6. Motion
 
-[ANIMATION_LIBRARY] [VERSION or none]. Motion signals state change; it never decorates.
+Motion signals state change, guides orientation, and smooths delivery; it never decorates or distracts. All transitions must feel fluid and natural.
+
+### 6.1 Loading & Transitions
+- **Page & site loading:** Website initial load must be exceptionally smooth. Use orchestrated, non-blocking staggered reveals without cumulative layout shift (CLS). Avoid abrupt asset pops, unstyled flashes, or jarring layout jumps.
+- **Reduced motion:** Respect `prefers-reduced-motion`; replace positional translations with subtle opacity fades.
 
 | Interaction | Guidance |
 |---|---|
+| Initial load / entrance | Smooth, orchestrated staggered reveal; non-blocking; zero layout jump |
 | Press feedback | Immediate, subtle |
 | Step transition | Directional, short |
 | In-flight high-impact action | Persistent labeled progress; no unlabeled spinner |
 | Success | Brief; no looping celebration |
 
-Respect reduced-motion: replace movement with an opacity change.
+### 6.2 Frontend Motion Stack (JavaScript / TypeScript Frontend)
+When building with a JavaScript/TypeScript web stack:
+- **Lenis (`lenis`):** Smooth momentum scrolling.
+- **GSAP (`gsap`):** Orchestrated page-load timelines, sequencing, and complex keyframe animations.
+- **Motion (`motion` / Framer Motion):** Declarative component layout transitions, mount/unmount animations, and micro-gestures.
 
 ---
 
