@@ -170,6 +170,9 @@ Inputs: validation message below the field; never color-only errors. Cards: [RAD
 **Form tooling (JavaScript / TypeScript frontend, if applicable):**
 - Use **FormKit** (`@formkit`) for structured form composition, schema-driven fields, accessibility attributes, and validation handling.
 
+**Form tooling (JavaScript / TypeScript frontend):**
+- Use **FormKit** (`@formkit`) for structured form composition, schema-driven forms, accessibility attributes, and robust validation handling.
+
 ### 4.4 Status representation
 
 Every status pairs a **label** with a **shape or icon**, never color alone. State names come from [`glossary.md`](glossary.md) §3.
