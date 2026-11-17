@@ -20,10 +20,11 @@
 
 ## §1. How to Use This Document
 
-- **Planning:** Before estimating or committing to a story, read its full acceptance criteria block. Check `flow.md` for current feature status.
+- **Definition of Ready (before starting a story):** Blocking `foundation.md` §14 / security / contract decisions resolved; positive + negative/denial acceptance criteria defined; public test boundary named; authorization tier identified (`AGENTS.md` §8).
+- **Planning:** Before estimating or committing to a story, read its full acceptance criteria block and check `flow.md` for current feature status.
 - **Execution:** Update the story's `Status` and `Developer` fields when work begins. Update acceptance criteria checkboxes as they are met.
-- **Review:** A story is closed only when all criteria are met and `flow.md` is updated.
-- **Scope changes:** Record any addition, removal, or re-prioritization in §8 Change Log with a reason.
+- **Review & Completion Evidence:** A story is Done only when all criteria pass, impacted docs (`flow.md`, `api.md`, `data-model.md`, `test-plan.md`) are updated, and completion evidence (command, env, rev/state, date, exit code) is recorded.
+- **Scope changes:** Record any addition, removal, or re-prioritization in §8 Change Log with a reason. Product-level acceptance criteria live in [`prd.md`](prd.md) §4 unless delivery adds distinct operational/testing criteria.
 
 ---
 
@@ -36,6 +37,9 @@
 | **Points** | Story point estimate (Fibonacci). TBD = not estimated. |
 | **Status** | Current state of the story. |
 | **Developer** | Assigned team member. Blank = unassigned. |
+| **Authorization / Blockers** | Tier (`Tier 1/2/3`) and any blocking decision or dependency. |
+| **Impacted docs** | Docs to update in the same change (`flow.md`, `api.md`, etc.). |
+| **Completion evidence** | Command, env, rev, date, and result before marking ✅ Done. |
 | **Traces** | Business requirement, product story, and test IDs this story satisfies. Required before a story can be Done ([`test-plan.md`](test-plan.md) §3). |
 
 ---
@@ -52,6 +56,9 @@
 | Points | TBD |
 | Status | ⬜ To Do |
 | Developer | — |
+| Authorization / Blockers | Tier 2 · Blockers: [NONE or Q-NN] |
+| Impacted docs | `flow.md`, `test-plan.md` |
+| Completion evidence | — (Not started) |
 | Traces | BR-[NN] · US-[NN] · tests [T-NNN] |
 
 > **As a [ROLE_1]**, I want [GOAL_1] so that [OUTCOME_1].
@@ -74,6 +81,9 @@
 | Points | TBD |
 | Status | ⬜ To Do |
 | Developer | — |
+| Authorization / Blockers | Tier 2 · Blockers: [NONE or Q-NN] |
+| Impacted docs | `flow.md`, `test-plan.md` |
+| Completion evidence | — (Not started) |
 | Traces | BR-[NN] · US-[NN] · tests [T-NNN] |
 
 > **As a [ROLE_2]**, I want [GOAL_2] so that [OUTCOME_2].
@@ -95,6 +105,9 @@
 | Points | TBD |
 | Status | ⬜ To Do |
 | Developer | — |
+| Authorization / Blockers | Tier 2 · Blockers: [NONE or Q-NN] |
+| Impacted docs | `flow.md`, `test-plan.md` |
+| Completion evidence | — (Not started) |
 | Traces | BR-[NN] · US-[NN] · tests [T-NNN] |
 
 > **As a [ROLE_3]**, I want [GOAL_3] so that [OUTCOME_3].

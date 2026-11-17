@@ -10,9 +10,9 @@
 
 ---
 
-> **Evidence rule.** A test is "passing" only with a command, a last-run date, and an actual result. A requirement with no test is ⬜ or 🟡 in [`flow.md`](flow.md), never ✅.
+> **Evidence rule.** A test is "passing" only with a command, environment, revision/working-tree state, last-run date, and an actual exit/output result. A requirement with no test is `⬜`, `🟡`, or `❓` in [`flow.md`](flow.md), never `✅`. Keep template checks (`node scripts/check-docs.mjs --mode=template`) separate from project application tests.
 >
-> **No invented coverage numbers.** Targets stay `TBD` until a baseline is measured. Never weaken a test to make it pass.
+> **No invented coverage numbers.** Targets stay `TBD` until a baseline is measured. Never weaken a test or write test theater (mirroring code, happy-path-only mocks, unreviewed snapshots) to make it pass.
 
 ---
 
@@ -26,11 +26,12 @@ Mark a level `N/A — reason` if it does not apply.
 | Unit | Logic in isolation | [RUNNER] | `[UNIT_TEST_COMMAND]` | [Y/N] |
 | Integration | Real dependencies (DB, services) | [RUNNER] | `[INTEGRATION_TEST_COMMAND]` | [Y/N] |
 | Contract | API and shared schemas ([`api.md`](api.md)) | [TOOL] | `[CONTRACT_COMMAND]` | [Y/N] |
-| Property / invariant | Rules that hold for all inputs | [TOOL] | `[PROPERTY_TEST_COMMAND]` | [Y/N] |
-| End-to-end | Real user journeys | [TOOL] | `[E2E_COMMAND]` | [Y/N] |
-| Security | Threats in [`security.md`](security.md) §4 | [TOOLS] | `[SECURITY_COMMAND]` | [Y/N] |
+| Property / invariant | Rules & numeric/idempotency bounds ([`data-model.md`](data-model.md) §5) | [TOOL] | `[PROPERTY_TEST_COMMAND]` | [Y/N] |
+| End-to-end & DOM craft | Real journeys + negative auth + automated DOM anti-slop checks ([`dsd.md`](dsd.md) §1.1) | [TOOL] | `[E2E_COMMAND]` | [Y/N] |
+| Security & auth negative | Cross-tenant/owner/field denial, replay, SSRF ([`security.md`](security.md) §4–5) | [TOOLS] | `[SECURITY_COMMAND]` | [Y/N] |
 | Performance | SLOs in [`sad.md`](sad.md) §4.1 | [TOOL] | `[PERF_COMMAND]` | [Y/N] |
-| Accessibility | [`dsd.md`](dsd.md) §7 | [TOOLS + manual] | `[A11Y_COMMAND]` | [Y/N] |
+| Accessibility | Keyboard, focus, contrast, reflow, reduced motion ([`dsd.md`](dsd.md) §7) | [TOOLS + manual] | `[A11Y_COMMAND]` | [Y/N] |
+| Doc integrity (template/project) | Links, balanced fences, status/placeholder rules | `scripts/check-docs.mjs` | `node scripts/check-docs.mjs --mode=project` | [Y/N] |
 
 Runners excluded by decision: [EXCLUDED_RUNNERS or none]. Adding one needs an ADR.
 
@@ -62,13 +63,14 @@ Publish no target until a baseline exists.
 
 **Per story** (also [`build.md`](build.md) §6)
 
-- [ ] All acceptance criteria in [`sprint.md`](sprint.md) met
-- [ ] New logic has tests at the right level
-- [ ] §3 updated
+- [ ] Story meets Definition of Ready ([`sprint.md`](sprint.md) §1)
+- [ ] All acceptance criteria (including invalid input, denial, and error states) pass at a public test boundary
+- [ ] New logic/bug fix has behavioral TDD tests (failing before fix, passing after)
+- [ ] §3 updated with exact command, env, rev, date, and exit status
 - [ ] Lint and type check clean; no new `any`
 - [ ] Status docs updated in the same change
 
-**Per release**
+**Per release (by lifecycle stage: Concept / Build / Pilot / Production)**
 
 - [ ] `[VALIDATE_COMMAND]` passes
 - [ ] `[RELEASE_CHECK_COMMAND]` passes
@@ -77,14 +79,18 @@ Publish no target until a baseline exists.
 - [ ] [`security.md`](security.md) §9 reviewed
 - [ ] Rollback verified ([`ops.md`](ops.md) §3)
 
-## 6. Manual Checklist
+## 6. Visual Review, Automated DOM Checks & Manual Checklist
 
-| # | Scenario | Roles | Expected | Result | Date | Tester |
+Where UI exists, automated DOM/style assertions complement manual visual review across compact and wide viewports—never mark UI done on compilation or a happy-path screenshot alone:
+
+- **Automated DOM anti-slop assertions (when E2E/Playwright runs):** fail on `backdrop-filter: blur` on non-allowlisted card surfaces, `-webkit-background-clip: text` gradients, numeric tables/amounts missing `tabular-nums`, interactive targets `< 44×44` platform units, and unicode emoji inside icon slots.
+
+| # | Scenario / Surface (Route · Viewport · Theme · Rev) | Roles | Expected | Findings & Result | Date | Tester |
 |---:|---|---|---|---|---|---|
 | 1 | [CORE_JOURNEY_END_TO_END] | [ROLES] | [EXPECTED] | | | |
 | 2 | [ERROR_AND_RECOVERY_PATH] | [ROLES] | [EXPECTED] | | | |
-| 3 | [PERMISSION_BOUNDARY_ATTEMPT] | [ROLES] | Denied | | | |
-| 4 | UI craft & anti-slop check ([`dsd.md`](dsd.md) §1.1, §6–7: loading states, contrast, `tabular-nums`, concentric radii, reduced-motion, no filler badges/embellishments) | [ROLES] | Pass | | | |
+| 3 | [PERMISSION_BOUNDARY_ATTEMPT] | [ROLES] | Denied (no leakage/write) | | | |
+| 4 | UI craft, full state matrix & accessibility ([`dsd.md`](dsd.md) §1.1, §4.4, §6–7: loading/empty/error states, contrast, `tabular-nums`, concentric radii, keyboard/focus, reduced-motion, no filler badges/embellishments) | [ROLES] | Pass at compact + wide viewports | | | |
 
 ## 7. Defect Severity
 

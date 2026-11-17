@@ -14,7 +14,7 @@
 >
 > **This document is as-built.** Feature status reflects what exists in the repository today, with file evidence. Intent that is not yet code is marked as roadmap. Do not read a requirement as a shipped capability. Evidence rules: [`grounding.md`](grounding.md).
 
-**Status legend:** defined in [`grounding.md`](grounding.md) §3. ✅ built and verified · 🟡 partial, mocked, simulated, or gated · ⬜ planned, no code · ❌ out of scope for v1
+**Status legend:** defined in [`grounding.md`](grounding.md) §3 (`✅ 🟡 ⬜ ❓ ❌`). Never mark a placeholder or unverified capability `✅`.
 
 ---
 
@@ -65,21 +65,23 @@ MoSCoW priority is the product judgment. Status is the code reality.
 
 | # | Feature | Priority | Status | Evidence |
 |---:|---|---|---|---|
-| 1 | [FEATURE_1] | Must | ✅ | [EVIDENCE_1] |
-| 2 | [FEATURE_2] | Must | ✅ | [EVIDENCE_2] |
-| 3 | [FEATURE_3] | Must | ✅ | [EVIDENCE_3] |
-| 4 | [FEATURE_4] | Must | ✅ | [EVIDENCE_4] |
-| 5 | [FEATURE_5] | Must | ✅ | [EVIDENCE_5] |
-| 6 | [FEATURE_6] | Must | ✅ | [EVIDENCE_6] |
-| 7 | [FEATURE_7] | Must | ✅ | [EVIDENCE_7] |
-| 8 | [FEATURE_8] | Must | 🟡 **built, tested, gated** | [EVIDENCE_8] |
-| 9 | [FEATURE_9] | Should | 🟡 **simulated** | [EVIDENCE_9] |
-| 10 | [FEATURE_10] | Should | ✅ | [EVIDENCE_10] |
+| 1 | [FEATURE_1] | Must | [STATUS: ✅ / 🟡 / ⬜ / ❓] | [EVIDENCE_1] |
+| 2 | [FEATURE_2] | Must | [STATUS: ✅ / 🟡 / ⬜ / ❓] | [EVIDENCE_2] |
+| 3 | [FEATURE_3] | Must | [STATUS: ✅ / 🟡 / ⬜ / ❓] | [EVIDENCE_3] |
+| 4 | [FEATURE_4] | Must | [STATUS: ✅ / 🟡 / ⬜ / ❓] | [EVIDENCE_4] |
+| 5 | [FEATURE_5] | Must | [STATUS: ✅ / 🟡 / ⬜ / ❓] | [EVIDENCE_5] |
+| 6 | [FEATURE_6] | Must | [STATUS: ✅ / 🟡 / ⬜ / ❓] | [EVIDENCE_6] |
+| 7 | [FEATURE_7] | Must | [STATUS: ✅ / 🟡 / ⬜ / ❓] | [EVIDENCE_7] |
+| 8 | [FEATURE_8] | Must | [STATUS: 🟡 **built, tested, gated** / ⬜] | [EVIDENCE_8] |
+| 9 | [FEATURE_9] | Should | [STATUS: 🟡 **simulated** / ⬜] | [EVIDENCE_9] |
+| 10 | [FEATURE_10] | Should | [STATUS: ✅ / 🟡 / ⬜ / ❓] | [EVIDENCE_10] |
 | 11 | [FEATURE_11] | Should | ⬜ **roadmap** | [EVIDENCE_11] |
 | 12 | [FEATURE_12] | Should | ⬜ **roadmap** | [EVIDENCE_12] |
 | 13 | [FEATURE_13] | Could | ⬜ **roadmap** | [EVIDENCE_13] |
 | 14 | [OUT_OF_SCOPE_1] | — | ❌ | [OUT_OF_SCOPE_REASON_1] |
 | 15 | [OUT_OF_SCOPE_2] | — | ❌ | [OUT_OF_SCOPE_REASON_2] |
+
+Canonical feature implementation status lives in [`flow.md`](flow.md) §4; keep rows aligned. Measurable nonfunctional targets (latency, availability, accessibility) link to [`sad.md`](sad.md) §4 and [`dsd.md`](dsd.md) §7 or stay `TBD`.
 
 ---
 
@@ -87,28 +89,28 @@ MoSCoW priority is the product judgment. Status is the code reality.
 
 Product-level stories. [`sprint.md`](sprint.md) holds delivery-level stories that cite these `US-` IDs. End each story with `**Traces:** BR-[NN] · [PREFIX]-[NN] · tests [T-NNN]` ([`test-plan.md`](test-plan.md) §3). Do not duplicate acceptance criteria in both files; sprint links here when criteria are identical.
 
-### US-01 — [USER_STORY_1_TITLE] ✅
+### US-01 — [USER_STORY_1_TITLE] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 > As a **[ROLE_1]**, I want [GOAL] so that [OUTCOME].
 
 - Given [PRECONDITION], when [ACTION], then [RESULT].
-- Given [PRECONDITION], when [ACTION], then [RESULT].
+- Given [INVALID_OR_DENIED_INPUT], when [ACTION], then [FAILURE_OR_RECOVERY_RESULT].
 
-### US-02 — [USER_STORY_2_TITLE] ✅
+### US-02 — [USER_STORY_2_TITLE] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 > As a **[ROLE_2]**, I want [GOAL] so that [OUTCOME].
 
 - Given [PRECONDITION], when [ACTION], then [RESULT].
-- Given [PRECONDITION], when [ACTION], then [RESULT].
+- Given [EDGE_CASE_OR_CONFLICT], when [ACTION], then [RECOVERY_RESULT].
 
-### US-03 — [USER_STORY_3_TITLE] ✅
+### US-03 — [USER_STORY_3_TITLE] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 > As a **[ROLE_1]**, I want [GOAL] so that [OUTCOME].
 
 - Given [PRECONDITION], when [ACTION], then [RESULT].
 - Given [PRECONDITION], when [ACTION], then [RESULT].
 
-### US-04 — [USER_STORY_4_TITLE] ✅
+### US-04 — [USER_STORY_4_TITLE] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 > As a **[ROLE_3]**, I want [GOAL] so that [OUTCOME].
 
@@ -125,16 +127,16 @@ Acceptance criteria are **not yet specified** because no implementation or proto
 
 ## 5. Key User Flows
 
-**Authentication and routing (✅).** [AUTH_FLOW_DESCRIPTION]
+**Authentication and routing ([STATUS: ✅ / 🟡 / ⬜ / ❓]).** [AUTH_FLOW_DESCRIPTION]
 
-**[MAIN_FLOW] (✅, [RAIL_NAME]).**
+**[MAIN_FLOW] ([STATUS: ✅ / 🟡 / ⬜ / ❓], [RAIL_NAME]).**
 1. [STEP_1]
 2. [STEP_2]
 3. [STEP_3]
 4. [STEP_4]
 5. [STEP_5]
 
-**[ALTERNATE_FLOW] (🟡).** [ALTERNATE_FLOW_DESCRIPTION]
+**[ALTERNATE_FLOW] ([STATUS: 🟡 / ⬜]).** [ALTERNATE_FLOW_DESCRIPTION]
 
 Full status matrix and diagrams: [`flow.md`](flow.md).
 

@@ -12,7 +12,7 @@
 
 > **Source-of-truth rule.** [`foundation.md`](foundation.md) is canonical. Resolve conflicts there first, then propagate.
 >
-> **As-built.** Subsystems and flows below exist in the repository. Gated or simulated parts are marked inline. **Trust the code over this document**, and fix this document in the same change. Evidence rules: [`grounding.md`](grounding.md).
+> **As-built vs. target rule.** Mark every subsystem and flow with its actual status (`✅ 🟡 ⬜ ❓`, [`grounding.md`](grounding.md) §3). Never present planned subsystems as built. **Trust observed code over this document**, and fix drift in the same change.
 
 ---
 
@@ -76,7 +76,7 @@ sequenceDiagram
 
 ### 3.2 [BACKGROUND_OR_ASYNC_PROCESS] (status)
 
-[DESCRIPTION: jobs, queues, reconciliation, scheduled work. Delete if none.]
+[DESCRIPTION: jobs, queues, reconciliation, scheduled work, retry ownership, dead-letter handling, and transaction boundaries. Write `N/A — synchronous only` if none.]
 
 ### 3.3 Gated, simulated, or mocked behavior
 
@@ -114,12 +114,12 @@ Environments: [`ops.md`](ops.md) §1.
 
 ---
 
-## 6. Error Handling and Observability
+## 6. Error Handling, Configuration Validation, and Observability
 
-- [ERROR_HANDLING_APPROACH]
-- [RATE_LIMITING or TBD]
-- [HOW_FAILURES_SURFACE_TO_USERS]
-- Observability today: [e.g., none beyond console output. State the truth]. Target: [`ops.md`](ops.md) §4.
+- **Startup configuration validation:** Fail closed on missing/invalid required configuration (`[CONFIG_VALIDATION_BEHAVIOR]`).
+- **Integration & transaction failures:** [RETRY_OWNERSHIP, TIMEOUT_BOUNDS, TRANSACTION_ROLLBACK_BEHAVIOR].
+- **User-facing recovery:** [HOW_FAILURES_SURFACE_TO_USERS_WITHOUT_SECRET_LEAKS].
+- **Observability today:** [Observed state, e.g., structured logs with correlationId / console only / `❓`]. Target: [`ops.md`](ops.md) §4.
 
 ---
 

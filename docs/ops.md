@@ -49,28 +49,28 @@ An untested rollback is **Unproven**.
 
 ## 4. Monitoring and Alerting
 
-**Current state:** [e.g., none. Observability is console output plus manual inspection.]
+**Current state:** [Observed state—e.g., none beyond console output, or name verified provider/dashboards]. Separate **performance SLOs** (`sad.md` §4.1) from **security/integrity alerts** (`security.md` §7).
 
-| Signal | Source | Threshold | Alert to | Status |
-|---|---|---|---|---|
-| Availability | [SOURCE] | **TBD** ([`sad.md`](sad.md) §4.1) | [CHANNEL] | ⬜ |
-| Error rate | [SOURCE] | **TBD** | [CHANNEL] | ⬜ |
-| Latency | [SOURCE] | **TBD** | [CHANNEL] | ⬜ |
-| Background jobs | [SOURCE] | **TBD** | [CHANNEL] | ⬜ |
+| Signal | Category (SLO / Security / Job) | Source | Threshold / Owner | Alert to | Status |
+|---|---|---|---|---|---|
+| Availability | SLO | [SOURCE] | **TBD** ([`sad.md`](sad.md) §4.1) · [OWNER] | [CHANNEL] | ⬜ |
+| Error rate & latency | SLO | [SOURCE] | **TBD** · [OWNER] | [CHANNEL] | ⬜ |
+| Auth / rate-limit / integrity anomalies | Security | [SOURCE] | [POLICY] · [OWNER] | [SECURITY_CHANNEL] | ⬜ |
+| Background jobs / reconciler | Job | [SOURCE] | **TBD** · [OWNER] | [CHANNEL] | ⬜ |
 
-Set no threshold without an agreed SLO.
+Set no numeric SLO threshold without a defined event boundary and agreement.
 
-## 5. Backup and Recovery
+## 5. Backup, Recovery, and Limitations
 
-| Data store | Method | Frequency | Retention | Last restore test | RPO | RTO |
+| Data store | Method | Frequency | Retention | Last restore test (date / rev / limitations) | RPO | RTO |
 |---|---|---|---|---|---|---|
-| [STORE] | [METHOD or None] | TBD | TBD | [DATE or Never] | **TBD** | **TBD** |
+| [STORE] | [METHOD or None] | TBD | TBD | [DATE or Never — state unverified paths] | **TBD** | **TBD** |
 
-Restore steps: 1. [STEP] 2. [STEP]. Recovery is **Unproven** until a restore has run.
+Restore steps: 1. [STEP] 2. [STEP]. Recovery is **Unproven** until an actual restore exercise has run and been recorded.
 
 ## 6. Configuration and Secrets Operations
 
-Config lives in [LOCATION]. Secrets live in [SECRET_STORE] ([`security.md`](security.md) §6). Rotation: [STEPS or TBD]. Production change approval: [WHO or TBD].
+Config lives in [LOCATION]. Secrets live in [SECRET_STORE] using least-privilege runtime/CI identities ([`security.md`](security.md) §6). Rotation, revocation, and emergency access: [STEPS or TBD]. Production change approval: [WHO or TBD].
 
 ## 7. Incident Response
 
@@ -82,12 +82,12 @@ Config lives in [LOCATION]. Secrets live in [SECRET_STORE] ([`security.md`](secu
 
 Roles: incident lead [WHO or TBD]; communications [WHO or TBD]; technical lead [WHO or TBD].
 
-1. Declare. Assign severity and a lead.
-2. Contain: disable the feature, revoke credentials, block traffic.
-3. Tell [AUDIENCE] through [CHANNEL].
-4. Fix or roll back (§3).
-5. Verify recovery with [CHECKS].
-6. Review after the incident; log it in §8.
+1. Declare. Assign severity and an incident lead.
+2. Contain: disable the feature/flag, revoke compromised credentials, block abusive traffic.
+3. Preserve forensic evidence (logs, correlation IDs, audit snapshots) before destructive cleanup.
+4. Communicate to [AUDIENCE] via [CHANNEL] ([OWNER]).
+5. Fix forward or roll back (§3).
+6. Verify recovery with [CHECKS] and record a dated incident/exercise entry in §8.
 
 ## 8. Runbook Entries and Incident Log
 

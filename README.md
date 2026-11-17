@@ -9,7 +9,12 @@ A reusable documentation suite for software projects, built so humans and AI age
 ```
 foundation-md/
 ├── README.md              this file (do not copy)
+├── CUSTOMIZING.md         intake, brownfield guide, placeholders, handoff (do not copy)
 ├── AGENTS.md              copy to the project root
+├── scripts/
+│   └── check-docs.mjs     optional zero-dep read-only validator (template & project modes)
+├── tests/
+│   └── template-cases.md  synthetic cases & adversarial agent checks (do not copy)
 └── docs/                  copy to <project>/docs/
     ├── index.md           map, fact-ownership matrix, conventions
     ├── foundation.md      source of truth; lifecycle stage; active modules
@@ -28,6 +33,11 @@ foundation-md/
 - **Core** (always): everything except `modules/`.
 - **Modules** (opt-in): domain-specific rules and sections. Activate in `foundation.md` §0; delete the files you do not use. Core files stay generic; a module tells you which core sections to extend.
 
+## Template Mode vs. Project Mode
+
+- **Template mode (this repo):** Placeholders (`[UPPER_SNAKE_CASE]`) and labeled examples are expected and assert no project status.
+- **Project mode (your repo):** See [`CUSTOMIZING.md`](CUSTOMIZING.md) for the full intake, brownfield reverse-engineering workflow, placeholder contract, lifecycle gates, and handoff checklist.
+
 ## How to use
 
 ### 1. Copy
@@ -44,35 +54,41 @@ Copy-Item foundation-md\docs my-project\docs -Recurse
 Copy-Item foundation-md\AGENTS.md my-project\AGENTS.md
 ```
 
-### 2. Find placeholders
+### 2. Find placeholders and verify structure
 
 ```bash
-grep -rhoE "\[[A-Z][A-Z0-9_]+\]" docs AGENTS.md | sort -u
+grep -rhoE "\[[A-Z][A-Z0-9_ /:-]+\]" docs AGENTS.md | sort -u
+node scripts/check-docs.mjs --mode=project
 ```
 
 ```powershell
-Select-String -Path docs\*.md,docs\*\*.md,AGENTS.md -Pattern '\[[A-Z][A-Z0-9_]+\]' -AllMatches |
+Select-String -Path docs\*.md,docs\*\*.md,AGENTS.md -Pattern '\[[A-Z][A-Z0-9_ /:-]+\]' -AllMatches |
   ForEach-Object { $_.Matches.Value } | Sort-Object -Unique
+node scripts/check-docs.mjs --mode=project
 ```
 
-### 3. Fill in this order
+### 3. Fill in this order (details in [`CUSTOMIZING.md`](CUSTOMIZING.md) §4–§5)
 
-1. `foundation.md`: lifecycle stage, source basis, active modules, identity, open decisions.
-2. `glossary.md` and `evidence.md`: terms, sources, assumptions, pinned versions.
+1. `foundation.md`: lifecycle stage, source basis, active modules, identity, non-goals, open decisions.
+2. `evidence.md` and `glossary.md`: sources, assumptions, lockfile pins, canonical terms/roles/states.
 3. `brd.md` → `prd.md` → `bpd.md`.
 4. `sad.md` → `sdd.md` → `data-model.md` → `api.md` → `security.md`.
 5. `dsd.md`, `test-plan.md`, `build.md`, `ops.md`.
 6. `flow.md`, `sprint.md`.
-7. `AGENTS.md` and `index.md`.
-8. Record each answered `foundation.md` §14 question as an ADR.
+7. `AGENTS.md` and `docs/index.md`.
+8. Record each answered `foundation.md` §14 question as an ADR in `docs/adr/`.
 
-### 4. Delete what does not apply
+### 4. Mark or prune what does not apply
 
-Remove inactive modules, and write `Not applicable — [reason]` in a core section that does not apply. Never leave an unfilled placeholder in a section you keep.
+Write `N/A — [reason]` in core sections that do not apply. For inactive modules (`docs/modules/`), either mark them inactive or delete them **along with all incoming links** in the same change (`CUSTOMIZING.md` §7). Never leave an unfilled required placeholder in a section you keep.
 
-### 5. Verify links
+### 5. Verify links and template integrity
 
-Every relative link must resolve after you rename or delete files.
+Run `node scripts/check-docs.mjs --mode=template` on this repository, or `--mode=project` on a customized copy, to verify relative links, balanced code fences, status rules, and placeholders.
+
+### 6. Adopting later template revisions
+
+Compare diffs against upstream `docs/` files by section heading and ID family (`BR-NN`, `US-NN`, `ADR-NNNN`, `S-/C-/A-NN`); never overwrite project-specific decisions or evidence registers with blank templates.
 
 ---
 

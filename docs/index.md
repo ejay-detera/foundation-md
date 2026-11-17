@@ -14,7 +14,9 @@
 
 [`foundation.md`](foundation.md) is the **canonical source of truth**. Any developer or AI agent confirming a product fact reads it first. If a document here conflicts with it, resolve the conflict in `foundation.md`, then propagate.
 
-`docs/` is the **first place to look** for context, before reading code and before asking. AI agents also follow [`grounding.md`](grounding.md): cite evidence, never invent.
+`docs/` is the **first place to look** for context, before reading code and before asking. AI agents follow [`grounding.md`](grounding.md) (cite evidence, never invent) and the **Task-Based Context Router** in [`AGENTS.md`](../AGENTS.md) §1 to load only task-relevant documents instead of reading the full suite blindly.
+
+**Template vs. Project mode.** In template mode, `[UPPER_SNAKE_CASE]` tokens and labeled examples are allowed. In project mode, every applicable field must hold evidence, an approved decision, or `TBD`/`Not stated`/`❓` (`grounding.md` §3). Write `N/A — [REASON]` for inapplicable core sections; when removing an inactive module (§2.4), remove incoming links to that module in the same change.
 
 ---
 
@@ -81,29 +83,34 @@ Write each fact once, in its owner. Everywhere else, link. Duplicates drift.
 
 | Fact | Owner | Other docs |
 |---|---|---|
-| Product identity, value proposition, scope | foundation | Link only |
-| Open decisions | foundation §14 | Answers live in [ADRs](adr/README.md) |
-| Competitive comparison | foundation §11 | BRD §9 links |
-| Goal alignment | foundation §12 | BRD §12 links |
-| Business model, pricing | bpd §4 | foundation, BRD, PRD link |
-| Compliance posture | brd §10.1 | BPD links |
-| Risk register | brd §10.2 | BPD §8.2 holds commercial risks only |
-| Roles | brd §4 and [glossary](glossary.md) §2 | PRD gives jobs; BPD gives offering |
-| Roadmap | prd §9 | Flow shows status; SAD shows architecture impact |
-| Product user stories | prd §4 | Sprint cites US IDs |
-| Tech stack and versions | sad §2 and [evidence](evidence.md) §5 | BRD links |
-| Feature status | flow | Everyone else links |
-| Schema | `[MIGRATIONS_PATH]` (code), derived in data-model | SDD links |
-| Endpoints | contract and code, indexed in api | SDD links |
-| Status marks | [grounding](grounding.md) §3 | Never redefine |
+| Product identity, scope, lifecycle, module applicability | [`foundation.md`](foundation.md) | Link only |
+| Open decisions | [`foundation.md`](foundation.md) §14 | Answers live in [ADRs](adr/README.md) |
+| Competitive comparison | [`foundation.md`](foundation.md) §11 | BRD §9 links |
+| Goal alignment | [`foundation.md`](foundation.md) §12 | BRD §12 links |
+| Evidence rules, status marks (`✅ 🟡 ⬜ ❓ ❌`), conflicts | [`grounding.md`](grounding.md) | Never redefine |
+| Sources, claims ledger, assumptions, resolved dependency pins | [`evidence.md`](evidence.md) | Other docs cite IDs |
+| Canonical terms, roles, state/enum definitions | [`glossary.md`](glossary.md) | BRD/PRD/Data model reference |
+| Business model, pricing | [`bpd.md`](bpd.md) §4 | foundation, BRD, PRD link |
+| Compliance posture | [`brd.md`](brd.md) §10.1 | BPD links |
+| Risk register | [`brd.md`](brd.md) §10.2 | BPD §8.2 holds commercial risks only |
+| Roadmap | [`prd.md`](prd.md) §9 | Flow shows status; SAD shows architecture impact |
+| Product user stories | [`prd.md`](prd.md) §4 | Sprint cites US IDs |
+| Selected architecture and dependency rationale | [`sad.md`](sad.md) §2 | [`evidence.md`](evidence.md) §5 owns resolved versions |
+| Feature implementation and verification status | [`flow.md`](flow.md) | Everyone else links |
+| Schema | `[MIGRATIONS_PATH]` (code), derived in [`data-model.md`](data-model.md) | SDD links |
+| Endpoints and wire schemas | Machine contract + code, indexed in [`api.md`](api.md) | SDD links |
+| Threats, security controls, access policy, review status | [`security.md`](security.md) | SDD/Data model/API link |
+| Code economy and implementation patterns | [`AGENTS.md`](../AGENTS.md) (§4, §6) & [`build.md`](build.md) §9 | DSD §4.1 defers |
+| Design rules, surface modes, anti-slop craft | [`dsd.md`](dsd.md) | Token source owns implemented values |
+| Validation strategy, test results, traceability | [`test-plan.md`](test-plan.md) | `build.md` holds commands; `ops.md` holds ops exercises |
 
 ---
 
 ## 4. Conventions
 
-- **Status marks, evidence labels:** defined only in [`grounding.md`](grounding.md) §3.
-- **Placeholders:** `[UPPER_SNAKE_CASE]`. `TBD` and `Not stated` stay as written when genuinely undecided.
-- **IDs:** `BR-NN` requirement, `US-NN` product story, `[PREFIX]-NN` sprint story, `T-NNN` test, `API-NN` endpoint, `T-NN` threat (security), `RB-NN` runbook, `ADR-NNNN`, `S-/C-/A-/R-NN` evidence rows.
+- **Status marks, evidence labels:** defined only in [`grounding.md`](grounding.md) §3 (`✅ 🟡 ⬜ ❓ ❌` and inline `N/A — [REASON]`).
+- **Placeholders:** `[UPPER_SNAKE_CASE]` in template mode. `TBD`, `Not stated`, and `❓` stay as written when genuinely undecided or unassessed.
+- **IDs:** `BR-NN` business requirement, `US-NN` product story, `[PREFIX]-NN` sprint story, `T-NNN` test, `API-NN` endpoint, `TH-NN` threat (or `T-NN` in existing tables — keep unique across threat vs. test IDs), `SEC-NN` security control, `RB-NN` runbook, `ADR-NNNN`, `S-/C-/A-/R-NN` evidence rows.
 - **Section references:** `file.md §N`. Renumbering a section requires a link check.
 
 ---
@@ -137,11 +144,11 @@ Write each fact once, in its owner. Everywhere else, link. Duplicates drift.
 
 - [ ] `foundation.md` is named as source of truth in every suite document
 - [ ] Lifecycle stage and active modules are set in `foundation.md` §0
-- [ ] Every feature claim carries a status mark from `grounding.md`; every ✅ names a test or command
+- [ ] Every feature claim carries a status mark from `grounding.md` (`✅ 🟡 ⬜ ❓ ❌`); every ✅ names a test or command with env/rev/date
 - [ ] No fact is written in two places (§3)
-- [ ] Every number is in the claims ledger or marked `Not validated` / `TBD`
-- [ ] Every named entity is in the entity register as a prospective target or with a dated agreement
+- [ ] Every empirical/business/perf number is in the claims ledger or marked `Not validated` / `TBD`
+- [ ] Every named entity is in the entity register as a prospective target (identity separated from partnership)
 - [ ] Each `foundation.md` §14 question is Open or links an ADR
 - [ ] Known issues and doc drift are in `build.md` §8
-- [ ] Every story in progress has a Developer and Traces
-- [ ] Inactive modules are deleted from this copy; all relative links resolve
+- [ ] Every story in progress has an owner, authorization tier, and Traces
+- [ ] Inactive modules are marked `N/A` or pruned with all incoming links removed; relative links resolve (`scripts/check-docs.mjs`)

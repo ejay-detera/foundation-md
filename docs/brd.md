@@ -14,7 +14,7 @@
 >
 > **Evidence standard.** Every claim here is traceable to the written proposal, to code, or to an explicit team decision. Unsupported numbers are marked **Not validated**. Undecided items are marked **TBD**. No estimate is presented as measured. Full rules: [`grounding.md`](grounding.md).
 
-**Status legend:** defined in [`grounding.md`](grounding.md) §3. ✅ built and verified · 🟡 partial, gated, or simulated · ⬜ planned, no code · ❌ out of scope
+**Status legend:** defined in [`grounding.md`](grounding.md) §3 (`✅ 🟡 ⬜ ❓ ❌`). Never mark placeholder capabilities `✅`.
 
 ---
 
@@ -39,9 +39,9 @@ The implemented system is a **[SYSTEM_CHARACTERIZATION]**: [BRIEF_TECHNICAL_DESC
 | [BOUNDARY_1] | [BOUNDARY_1_DETAIL] |
 | [BOUNDARY_2] | [BOUNDARY_2_DETAIL] |
 | [BOUNDARY_3] | [BOUNDARY_3_DETAIL] |
-| Pilots | ❌ No [CUSTOMER_TYPE] has deployed, piloted, procured, or endorsed [PROJECT_NAME] |
+| Pilots / deployment | [PILOT_STATUS: e.g., Not stated in S-01 / None confirmed as of DATE / Active pilot at ORG per S-NN] |
 
-**Default for Concept and Build stage; update when it stops being true:** no revenue has been earned, no customer has been signed, and no [CORE_FUNCTION] has been performed with real value.
+**Observed commercial / deployment baseline:** [COMMERCIAL_BASELINE: e.g., Not stated — never assume zero users or active users without inspecting source/evidence in [`evidence.md`](evidence.md)]. Explicit non-goals: [`prd.md`](prd.md) §6.
 
 ---
 
@@ -79,31 +79,31 @@ flowchart LR
 
 ## 4. System Roles
 
-[N] roles exist in code. [NOTE_ON_MISSING_ROLES]
+Canonical role identifiers live in [`glossary.md`](glossary.md) §2. [N] roles in scope; [NOTE_ON_UNIMPLEMENTED_OR_UNASSESSED_ROLES].
 
-### 4.1 [ROLE_1] ✅
+### 4.1 [ROLE_1] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 - **Represents:** [ROLE_1_AUDIENCE]
-- **Tabs:** [ROLE_1_TABS]
-- **Capabilities:** [ROLE_1_CAPABILITIES]
+- **Surfaces / entry:** [ROLE_1_SURFACES]
+- **Responsibilities:** [ROLE_1_CAPABILITIES]
 - **Gate:** [ROLE_1_GATE]
 - **Security:** [ROLE_1_SECURITY]
 
-### 4.2 [ROLE_2] ✅
+### 4.2 [ROLE_2] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 - **Represents:** [ROLE_2_AUDIENCE]
-- **Screens:** [ROLE_2_SCREENS]
-- **Capabilities:** [ROLE_2_CAPABILITIES]
+- **Surfaces / entry:** [ROLE_2_SURFACES]
+- **Responsibilities:** [ROLE_2_CAPABILITIES]
 - **Security:** [ROLE_2_SECURITY]
 
-### 4.3 [ROLE_3] ✅
+### 4.3 [ROLE_3] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 - **Represents:** [ROLE_3_AUDIENCE]
-- **Tabs:** [ROLE_3_TABS]
-- **Capabilities:** [ROLE_3_CAPABILITIES]
+- **Surfaces / entry:** [ROLE_3_SURFACES]
+- **Responsibilities:** [ROLE_3_CAPABILITIES]
 - **Security:** [ROLE_3_SECURITY]
 
-### 4.4 [ROLE_4] 🟡 / ⬜
+### 4.4 [ROLE_4] [STATUS: 🟡 / ⬜ / ❓]
 
 [ROLE_4_DESCRIPTION]
 
@@ -126,23 +126,23 @@ Everyone below is a **prospective** stakeholder. No agreement, integration, endo
 
 Each requirement ends with `**Traces:** US-[NN] · [PREFIX]-[NN] · tests [T-NNN]`, matching [`prd.md`](prd.md) §4, [`sprint.md`](sprint.md), and [`test-plan.md`](test-plan.md) §3. A ✅ needs a named test. Evidence rules: [`grounding.md`](grounding.md).
 
-### BR-01 [REQUIREMENT_1_NAME] ✅
+### BR-01 [REQUIREMENT_1_NAME] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 [REQUIREMENT_1_DESCRIPTION]
 
-### BR-02 [REQUIREMENT_2_NAME] ✅
+### BR-02 [REQUIREMENT_2_NAME] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 [REQUIREMENT_2_DESCRIPTION]
 
-### BR-03 [REQUIREMENT_3_NAME] ✅
+### BR-03 [REQUIREMENT_3_NAME] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 [REQUIREMENT_3_DESCRIPTION]
 
-### BR-04 [REQUIREMENT_4_NAME] ✅
+### BR-04 [REQUIREMENT_4_NAME] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 [REQUIREMENT_4_DESCRIPTION]
 
-### BR-05 [REQUIREMENT_5_NAME] ✅
+### BR-05 [REQUIREMENT_5_NAME] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 [REQUIREMENT_5_DESCRIPTION]
 
@@ -200,12 +200,12 @@ Do not describe [PROJECT_NAME] as compliant, exempt, or certified. Describe the 
 
 Probability and impact are team judgment, not measured.
 
-| Risk | Impact | Mitigation status |
-|---|---|---|
-| [RISK_1] | High | ⬜ [MITIGATION_1] |
-| [RISK_2] | High | ⬜ [MITIGATION_2] |
-| [RISK_3] | Medium | 🟡 [MITIGATION_3] |
-| [RISK_4] | Medium | ⬜ [MITIGATION_4] |
+| Risk | Impact | Owner | Mitigation status |
+|---|---|---|---|
+| [RISK_1] | High | [OWNER_1] | ⬜ [MITIGATION_1] |
+| [RISK_2] | High | [OWNER_2] | ⬜ [MITIGATION_2] |
+| [RISK_3] | Medium | [OWNER_3] | 🟡 [MITIGATION_3] |
+| [RISK_4] | Medium | [OWNER_4] | ⬜ [MITIGATION_4] |
 
 ---
 
@@ -251,5 +251,5 @@ Full question set: [`foundation.md` §14](foundation.md).
 - [ ] Business model limited to the decided elements
 - [ ] Compliance stated as intent with reviews named as outstanding
 - [ ] Metrics marked TBD rather than invented
-- [ ] Legal, privacy, and procurement reviews outstanding
-- [ ] No pilot, customer, or measured outcome exists
+- [ ] Legal, privacy, and procurement reviews tracked with status and owner
+- [ ] Pilot, customer, and measured outcome claims backed by [`evidence.md`](evidence.md) or marked `Not validated` / `Not stated`

@@ -19,17 +19,15 @@
 ## 1. Rules
 
 1. One decision per file: `ADR-NNNN-short-title.md`. Copy [`ADR-0000-template.md`](ADR-0000-template.md).
-2. **Accepted ADRs are immutable.** To change one, write a new ADR that **supersedes** it and mark the old one `Superseded by ADR-NNNN`.
+2. **Accepted ADRs keep their decision history.** To change one, write a new ADR that **supersedes** it; only update the old ADR's `Status` metadata line to `Superseded by ADR-NNNN`.
 3. A decision that answers a `foundation.md` §14 question: update that row's **Status** and **ADR** columns in the same change. If the decision changes a product fact, update `foundation.md` too.
 4. Decide with evidence. Cite [`evidence.md`](../evidence.md) rows; record assumptions as `A-NN`.
 5. Record **rejected options** and why. This is what prevents an agent re-proposing them.
-6. Statuses: `Proposed` → `Accepted` / `Rejected` → (`Superseded`).
+6. Statuses: `Proposed` → `Accepted` / `Rejected` → (`Superseded by ADR-NNNN`).
 
 ## 2. When to Write One
 
-Write an ADR when the decision is hard to reverse, affects more than one document, constrains future work, or was debated. Examples: stack choice, auth model, tenancy model, data retention, integration approach, a deliberate scope cut, a deliberate gate.
-
-Do **not** write one for reversible implementation detail.
+Write an ADR for **durable, hard-to-reverse, or cross-cutting decisions** (stack choice, auth/tenancy model, custody model, data retention, integration posture, test runner selection, deliberate scope cut, or release gate). Routine, easily reversible choices need only a dated note in the owning doc or PR—not an ADR.
 
 ## 3. Index
 

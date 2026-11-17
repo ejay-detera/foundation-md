@@ -10,9 +10,9 @@
 
 ---
 
-> **As-built rule.** The schema in `[MIGRATIONS_PATH]` is the authority for what exists. This document is derived. If they disagree, the schema wins; fix this file in the same change. Derive current behavior from the **whole migration sequence** or from live introspection, not from one early migration.
+> **As-built rule.** The schema in `[MIGRATIONS_PATH]` (or repository schema/document definitions) is the authority for what exists; applied-migration records or live introspection establish a named environment's deployed structure. Derive current behavior from the **whole sequence**, not one early file.
 >
-> Do not invent a table, column, or constraint. Verify against the schema first.
+> **No persistent store?** Replace the body with `N/A — stateless / no persistence`. Never invent tables, columns, or constraints.
 
 ---
 
@@ -72,13 +72,15 @@ stateDiagram-v2
 |---|---|---|---|---|
 | [ENTITY] | `[state_1]` | `[state_2]` | [CONDITION] | [DB trigger / app / both] |
 
-## 5. Constraints and Invariants
+## 5. Constraints, Invariants, and Query Guardrails
 
-| Invariant | Enforced at | Test |
-|---|---|---|
-| [e.g., confirmed records cannot be edited] | [DB / app] | [TEST_ID in [`test-plan.md`](test-plan.md)] |
+| ID | Invariant (uniqueness, FK, ownership/tenant propagation, concurrency/isolation) | Authoritative enforcement point | Test |
+|---|---|---|---|
+| INV-01 | [e.g., confirmed records immutable; cross-tenant writes rejected] | [DB constraint / trigger / API] | [TEST_ID in [`test-plan.md`](test-plan.md)] |
 
-Never weaken an append-only, workflow, or integrity rule to make a test pass.
+- **Client validation never protects stored integrity.** Multi-step consistency, retries, and concurrent updates must specify transaction isolation or optimistic concurrency handling.
+- **Query & index guardrails:** Require explicit indexes on foreign keys and hot filter/sort columns, bounded query limits/pagination, N+1 access checks, and per-role RLS/access-policy negative tests.
+- Never weaken an append-only, workflow, or integrity rule to make a test pass.
 
 ## 6. Access Control per Entity
 
@@ -88,21 +90,22 @@ Policy source: `[POLICY_PATH]`. Live policy count: [N], from introspection. The 
 |---|---|---|---|
 | [ENTITY] | [ROLES] | [ROLES] | [RLS / API check] |
 
-## 7. Classification and Retention
+## 7. Classification, Retention, and Deletion Verification
 
-| Entity | PII | Retention | Disposal | Legal basis |
-|---|:---:|---|---|---|
-| [ENTITY] | [Y/N] | **TBD** | [METHOD] | **TBD** |
+| Entity | PII | Retention (primary store) | Derived stores (logs, caches, exports, files, search, providers, backups) | Disposal & verification | Legal basis |
+|---|:---:|---|---|---|---|
+| [ENTITY] | [Y/N] | **TBD** | [EXPIRY / REDACTION / BACKUP_LIMIT] | [METHOD + TEST] | **TBD** |
 
-Retention values are decisions. Leave `TBD` until decided (record in an [ADR](adr/README.md)).
+Retention values are decisions (never invented). Leave `TBD` until decided in an [ADR](adr/README.md). Explicitly document backup-expiry or immutable-audit limitations on deletion.
 
-## 8. Migrations
+## 8. Migrations and Backfills
 
 | Topic | Rule |
 |---|---|
 | Location and naming | `[MIGRATIONS_PATH]`, `[NAMING_PATTERN]` |
-| Direction | [Forward-only / reversible] |
-| Who runs them | [PERSON or PIPELINE] |
+| Compatibility & backfills | Safe forward-compatible rollouts; batched backfills + preflight/post-migration data verification |
+| Direction / rollback | [Forward-only / reversible] — state rollback vs. forward-fix constraints |
+| Who runs & target confirmation | [PERSON or PIPELINE]; always confirm target environment before applying |
 | Verification | `[MIGRATION_TEST_COMMAND]` |
 | Edited after merge? | Never. Add a new migration |
 

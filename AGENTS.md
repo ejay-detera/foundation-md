@@ -6,29 +6,19 @@
 
 **`docs/grounding.md` is the anti-hallucination protocol.** Every agent must follow its evidence hierarchy, canonical status marks (✅ 🟡 ⬜ ❌), claim rules, and stop-and-ask triggers. Never invent facts, numbers, dates, partners, or capabilities.
 
-**`docs/` is the first place to look for context** — before reading code and before asking. Read in this order:
+**`docs/` is the first place to look for context** — before reading code and before asking. Use this **Task-Based Context Router** instead of reading all 19 docs linearly:
 
-1. `docs/foundation.md` — foundation, lifecycle stage, active modules, source of truth
-2. `docs/grounding.md` — evidence hierarchy and anti-hallucination rules
-3. `docs/evidence.md` — verified sources, claims ledger, pinned dependencies, entities
-4. `docs/glossary.md` — canonical terms, roles, and states
-5. `docs/brd.md` — business requirements with as-built status
-6. `docs/bpd.md` — commercial readiness, canonical business model, what is still open
-7. `docs/prd.md` — personas, requirements, canonical roadmap
-8. `docs/sad.md` — architecture, canonical pinned tech stack
-9. `docs/sdd.md` — subsystems, configuration, error handling
-10. `docs/data-model.md` — schema, state transitions, retention, invariants
-11. `docs/api.md` — endpoint contracts and error catalog
-12. `docs/security.md` — assets, trust boundaries, threat model, review status
-13. `docs/dsd.md` — design system, tokens, accessibility
-14. `docs/test-plan.md` — test levels, requirement traceability, quality gates
-15. `docs/flow.md` — honest status map: what is built, gated, simulated, or planned
-16. `docs/build.md` — setup, commands, guardrails, known issues, Definition of Done
-17. `docs/ops.md` — environments, deploy, rollback, monitoring, incident runbooks
-18. `docs/sprint.md` — sprint backlog: stories, acceptance criteria, priorities, traces
-19. `docs/adr/` — accepted architectural and design decision records
+| Task type | Load these documents |
+|---|---|
+| **Every task (baseline)** | `docs/foundation.md` (§0 + TL;DR), `docs/grounding.md` (§3, §4), `docs/evidence.md` (§4–§5 if using dependencies/claims) |
+| **UI / Design / Frontend** | + `docs/dsd.md`, `docs/flow.md`, `docs/glossary.md` |
+| **API / Service / Integration** | + `docs/api.md`, `docs/sdd.md`, `docs/data-model.md`, `docs/security.md` (§5) |
+| **Database / Schema / Migration** | + `docs/data-model.md`, `docs/build.md` (§4, §9), `docs/security.md` (§5–§7) |
+| **Security / Auth / Secrets** | + `docs/security.md`, `docs/ops.md` (§6–§7), `docs/api.md` |
+| **Sprint / Planning / QA** | + `docs/prd.md`, `docs/sprint.md`, `docs/test-plan.md`, `docs/flow.md` |
+| **Decisions / Architecture** | + `docs/sad.md`, `docs/adr/README.md` |
 
-`docs/index.md` maps the whole suite and defines fact ownership.
+`docs/index.md` maps the whole suite and defines single-owner fact boundaries. Keep inactive-module references valid (`docs/foundation.md` §0).
 
 ---
 
@@ -58,9 +48,11 @@ Every agent operating on this codebase must adhere to these five universal execu
    - Interview the user to lock down choices before writing code, rather than guessing. Follow `docs/grounding.md` §6 triggers.
 
 5. **`tdd` (Test-Driven Verification):**
-   - Enforce Red-Green-Refactor when building features or fixing defects.
-   - Write failing tests first to establish requirements; write the minimal code to pass them.
+   - Enforce Red-Green-Refactor at an agreed public behavioral boundary for new behavior or defect fixes: write one failing behavioral test first, implement the smallest passing change, then refactor.
+   - Documentation-only changes use document checks (`node scripts/check-docs.mjs` when available); never install a test runner solely to test prose.
    - Never mark a feature or story ✅ without actual passing test execution per `docs/test-plan.md`.
+
+**Skill portability fallback:** All five behaviors remain active via the plain rules in this file and `docs/grounding.md` even when external skill files are unavailable. If an invoked skill is missing, disclose it and follow the documented repository fallback; never claim an unavailable skill ran. Terse `caveman` chat must never degrade clarity inside persisted specification files.
 
 ---
 
@@ -74,25 +66,16 @@ Check `docs/foundation.md` §0 for active modules. If active, their rules are no
 
 ---
 
-## 4. Code & Component Architecture
+## 4. Code & Component Architecture (Engineering Economy)
 
-**Always break large view or logic files into modular sub-units.** Any screen, component, or service that grows beyond ~150 lines must be split into a structured folder:
-
-```
-[UI_OR_ROUTE_DIR]/
-  index.tsx          ← thin shell: owns primary state, effects, and composition
-[COMPONENTS_OR_FEATURE_DIR]/
-  SomeList.tsx       ← receives props, emits events via callbacks
-  SomeModal.tsx      ← self-contained form state; calls submit callback
-```
+**Split by cohesion and responsibility, not a blind line quota.** Treat large screens, components, or services (~150+ lines) as a **review trigger**—split only when separating state ownership, independently testable logic, or repeated UI improves clarity. Exclude generated files and test fixtures from manual size checks.
 
 Rules:
-- Shell / screen files hold primary state and data fetching; their return is a short composition.
-- Sub-components receive data via props and communicate up via callbacks (e.g., `onUpdate`, `onSubmit`).
-- Modals own internal form validation and reset; they call an `onSubmit` callback with validated data.
-- Shared types live in `[TYPES_PATH]/` and are imported everywhere — never re-declare duplicate interfaces.
-- Shared UI patterns live in `[SHARED_COMPONENTS_PATH]/`.
-- No `any` casts unless strictly unavoidable; prefer explicit TypeScript/type safety.
+- **Reuse order:** Existing project code → platform/standard library → installed dependency → smallest justified new implementation. Justify every new dependency, service, cache, or abstraction with version/source and maintenance/security impact (`docs/evidence.md` §5).
+- **Framework-appropriate boundaries:** Keep entry/view shells thin where it fits the chosen framework (`[UI_OR_ROUTE_DIR]`, `[COMPONENTS_OR_FEATURE_DIR]`), without forcing React/TypeScript conventions onto non-JS backends, CLIs, or libraries.
+- **Type & error discipline:** Keep types close to their owner; share stable contracts with real consumers (`[TYPES_PATH]/`). No `any` or unchecked casts unless strictly unavoidable. Never swallow exceptions or disguise authorization/validation failures as empty success.
+- **Failure & performance discipline:** Never add caches, retries, parallelism, or silent fallback values without explicit consistency/failure semantics. For data-heavy paths, check query shape, FK indexes, bounded limits, and N+1 queries before adding optimization machinery.
+- **Shortcuts:** Record justified shortcuts with owner, known limit, and upgrade trigger (`shortcut:` comment or `docs/build.md` §8). Never defer trust-boundary validation, security, data-loss protection, or accessibility.
 
 ---
 
@@ -125,21 +108,20 @@ Rules:
 
 ---
 
-## 8. Git & Development Workflow
+## 8. Git & Development Workflow (Tiered Plan-First Gate)
 
-- Inspect freely in read-only mode (`git status`, `git log`, `git diff`). Never commit, amend, or push without explicit permission.
-- **Plan first.** For every implementation task:
-  1. State what files will be created or modified.
-  2. List the specific changes per file.
-  3. Call out potential gotchas (type constraints, migrations, shared impacts).
-  4. Wait for user confirmation, then execute.
-- If a task lacks necessary context or decisions, **stop and ask** (use `/grill-me` or ask directly per `docs/grounding.md` §6) rather than guessing.
+- Inspect freely in read-only mode (`git status`, `git log`, `git diff`).
+- **Tiered authorization by blast radius:**
+  - **Tier 1 (Execute directly):** Read-only inspection, single-file doc/copy edits explicitly requested by the user, and running existing non-destructive checks/tests.
+  - **Tier 2 (Plan once per story/task, confirm, then execute):** Multi-file feature/refactor implementation, schema or API contract edits, new dependencies, or architectural changes. State: (1) files created/modified, (2) specific changes, (3) gotchas/shared impacts—then execute the approved scope without re-asking at each step.
+  - **Tier 3 (Hard stop — explicit permission every time):** `git commit`, `git amend`, `git push`, destructive/irreversible commands, env/secret changes, and auth/custody/payment-boundary changes.
+- If a blocking decision or acceptance criterion is missing or ambiguous, **stop and ask** (`docs/grounding.md` §6) rather than guessing; continue independent authorized work when safe.
 
 ---
 
 ## 9. Validation & Quality Gates
 
-Run before every completion report:
+Run applicable checks before every completion report (write `N/A — [REASON]` for inapplicable commands; never report unavailable or unexecuted placeholder commands as passing):
 ```bash
 [LINT_COMMAND]         # zero warnings tolerated
 [TYPE_CHECK_COMMAND]   # no new `any` or type errors
@@ -147,8 +129,9 @@ Run before every completion report:
 ```
 
 Quality criteria:
-- Every acceptance criterion in `docs/sprint.md` must be satisfied for a story to be Done.
-- Tests use `[TEST_RUNNER]`. Do not introduce unapproved test runners without an ADR.
+- Record exact command, environment, revision/working-tree state, date, exit status, and any `Not run` / `Blocked` checks (`docs/grounding.md` §8).
+- Every acceptance criterion in `docs/sprint.md` (including error/denial paths) must be satisfied for a story to be Done.
+- Tests use `[TEST_RUNNER]`. Adding or swapping a test runner requires an ADR (`docs/adr/`).
 - Run `[RELEASE_CHECK_COMMAND]` before any release build (`docs/ops.md` §2).
 
 ---
