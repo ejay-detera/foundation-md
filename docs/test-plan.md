@@ -84,6 +84,7 @@ Publish no target until a baseline exists.
 | 1 | [CORE_JOURNEY_END_TO_END] | [ROLES] | [EXPECTED] | | | |
 | 2 | [ERROR_AND_RECOVERY_PATH] | [ROLES] | [EXPECTED] | | | |
 | 3 | [PERMISSION_BOUNDARY_ATTEMPT] | [ROLES] | Denied | | | |
+| 4 | UI craft & anti-slop check ([`dsd.md`](dsd.md) §1.1, §6–7: loading states, contrast, `tabular-nums`, concentric radii, reduced-motion, no filler badges/embellishments) | [ROLES] | Pass | | | |
 
 ## 7. Defect Severity
 

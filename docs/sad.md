@@ -75,7 +75,7 @@ Versions are the declared ranges in `package.json`.
 | Backend | [BACKEND_TECH] | — | [RATIONALE] |
 | Database + auth | [DATABASE_TECH] | [VERSION] | [RATIONALE] |
 | Device security | [SECURITY_PACKAGES] | — | [RATIONALE] |
-| UI / motion | [UI_PACKAGES] | — | [RATIONALE] |
+| UI / motion | [UI_PACKAGES] (JS/TS web option: `lenis`, `gsap`, `motion`, `@formkit` per [`dsd.md`](dsd.md) §4.3, §6) | — | [RATIONALE] |
 | Tests | [TEST_TOOLS] | — | [RATIONALE] |
 
 ---

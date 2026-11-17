@@ -50,8 +50,8 @@ Every agent operating on this codebase must adhere to these five universal execu
 
 3. **`impeccable` (Frontend Design & UI/UX Craft):**
    - Mandatory for every UI screen, component, styling, layout, or design token task.
-   - Strictly follow tokens in `docs/dsd.md` (no arbitrary hex colors).
-   - Ensure visual hierarchy, minimum 44x44 touch targets, high contrast, responsive layouts, and proper empty/error states. Avoid generic AI design tropes.
+   - Strictly follow tokens and anti-slop rules in `docs/dsd.md` §1.1 (no arbitrary hex colors, filler/pill badges, redundant labels, random italics, decorative mono, `FIG//`, gradients, glassmorphism, or emoji icons).
+   - Enforce visual hierarchy, spacing-first grouping, concentric radii (`inner = outer - padding`), `tabular-nums`, balanced headlines, minimum 44x44 touch targets, WCAG contrast, smooth loading states, and useful-feedback motion.
 
 4. **`grill-me` (Requirement Clarification & Stop-and-Ask):**
    - Trigger when requirements, edge cases, acceptance criteria, or `TBD` decisions are ambiguous.
@@ -101,9 +101,10 @@ Rules:
 `[THEME_FILE_PATH]` is the token authority. Full specification: `docs/dsd.md`.
 
 - Brand colors: `[BRAND_COLORS_DESCRIPTION]`. Use tokens from `[THEME_FILE_PATH]` — never hardcode hex values.
-- Typography: `[PRIMARY_FONT]` for all UI. `[DISPLAY_FONT]` is display-only — never body copy, numerals, or amounts.
+- Typography: `[PRIMARY_FONT]` for all UI. `[DISPLAY_FONT]` is display-only — never body copy, numerals, or amounts. Mono only for code/hashes/measurements; `tabular-nums` on numbers (`docs/dsd.md` §2.4).
 - Appearance: `[SUPPORTED_APPEARANCE_MODE]` is the supported appearance. Other modes are TBD (`docs/dsd.md` §3.2).
 - Status presentation: every status must pair a label with an icon or shape, never color alone (`docs/glossary.md` §3).
+- Anti-slop & motion: follow `docs/dsd.md` §1.1 & §6 (consistent SVG icons, no filler badges/embellishments, smooth loading states, useful-feedback animation).
 
 ---
 

@@ -93,6 +93,7 @@ Run before every pull request. Zero errors, zero warnings.
 ### Definition of Done
 
 - [ ] Every acceptance criterion in [`sprint.md`](sprint.md) is met
+- [ ] UI changes comply with [`dsd.md`](dsd.md) §1.1 anti-slop rules and Self-Check (loading states, contrast, `tabular-nums`, consistent icons, no filler badges or banned embellishments)
 - [ ] Lint, type check, and tests pass; no new `any`
 - [ ] Tests exist per [`test-plan.md`](test-plan.md) §5
 - [ ] [`flow.md`](flow.md) status updated in the same change
