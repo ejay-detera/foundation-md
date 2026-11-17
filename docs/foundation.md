@@ -6,9 +6,9 @@
 
 > This document is the foundation reference for [PROJECT_NAME]'s purpose, product thinking, identity, workflow, and technical direction.
 >
-> **Terminology.** Where this document says "the proposal", read **the source brief** named in §0. Rename the word if your source is an interview, a client brief, a discovery workshop, or existing code.
+> **Terminology.** Source material may be a brief, proposal, discovery interview, or existing codebase (`evidence.md` §2). Keep supplied requirements separate from observed code reality and team context.
 >
-> **Factual-source boundary:** product facts come from the source brief. Pitch or context material comes from team-supplied sources. Keep them separate; never merge them.
+> **Factual-source boundary:** product intent comes from the source brief or accepted [ADRs](adr/README.md). Observed implementation status comes from code and live checks. Never invent answers where the source is silent—write `Open`, `TBD`, `Not stated`, or `❓` (`grounding.md` §3).
 >
 > Until the Lifecycle stage in §0 says otherwise, this document is **not** evidence that the described capabilities are implemented, integrated, deployed, certified, or operating. Where the source is silent, write **Open**, **TBD**, or **Not stated**. Never invent an answer. Evidence rules: [`grounding.md`](grounding.md).
 
@@ -22,7 +22,7 @@
 | Source basis | [Brief / Proposal / Interview / Discovery / Existing code]: [SOURCE_ID in [`evidence.md`](evidence.md) §2] |
 | Context | [Competition / Client / Internal / Startup]: [NAME or none] |
 
-**Active modules.** Activate only what applies. An inactive module's file is deleted from the copy.
+**Active modules.** Activate only what applies. For inactive modules, either mark `N` here and keep as an inactive stub, or prune the file **and** all incoming links together ([`index.md`](index.md) §1).
 
 | Module | Active? | Why | File |
 |---|:---:|---|---|
@@ -34,81 +34,61 @@
 
 ## FOR DEVS + TL;DR
 
-> If you read nothing else, read this section. It separates the product defined by the proposal from decisions that still need to be made.
+> If you read nothing else, read this section. It separates verified/decided product scope from open decisions.
 
 ### What we are building
 
-[PROJECT_NAME] is [ONE_SENTENCE_PRODUCT_DESCRIPTION]. The platform manages the complete [DOMAIN] lifecycle: [STEP_1], [STEP_2], [STEP_3], and [STEP_4].
+[PROJECT_NAME] is [ONE_SENTENCE_PRODUCT_DESCRIPTION: e.g., web app / CLI / API / mobile app / library]. Core workflows: [STEP_1], [STEP_2], [STEP_3], and [STEP_4].
 
-The proposal specifies a [CLIENT_STACK] client; [ROUTING_AND_LANGUAGE]; [BACKEND_STACK]; [DATABASE_STACK]; [EXTERNAL_SERVICES]. It does **not** state the current implementation status of these capabilities.
+Architecture & surfaces: [CLIENT_OR_INTERFACE_STACK]; [BACKEND_OR_RUNTIME_STACK]; [PERSISTENCE_OR_NONE]; [EXTERNAL_SERVICES_OR_NONE]. Observed implementation status lives in [`flow.md`](flow.md) (do not infer build status from prose).
 
-### Proposal-defined product decisions
+### Source-defined product decisions
 
-| Area | Proposal-defined decision | Confidence boundary |
+| Area | Decision | Confidence / basis |
 |---|---|---|
-| Product category | [PRODUCT_CATEGORY] | Directly stated |
-| Proposal context | Submitted for **[COMPETITION_OR_CONTEXT]** | Directly stated |
-| Submitting team | **[TEAM_NAME]** | Directly stated |
-| Primary operators | [PRIMARY_OPERATORS] | Directly stated |
-| Core instrument | [CORE_PRODUCT_INSTRUMENT] | Directly stated |
-| [OTHER_KEY_DECISION] | [DECISION_VALUE] | [CONFIDENCE] |
-| Implementation status | Not stated in the proposal | Do not infer from feature wording |
+| Product category & surfaces | [PRODUCT_CATEGORY_AND_SURFACES] | [S-01 / ADR / Existing code] |
+| System context | [Internal tool / Commercial SaaS / OSS library / Client project]: **[CONTEXT_NAME]** | [S-01] |
+| Primary actors / operators | [PRIMARY_ACTORS] | [S-01] |
+| Explicit non-goals | [HIGH_LEVEL_NON_GOALS] | [`prd.md`](prd.md) §6 |
+| Implementation status | [Observed per `flow.md` / Not yet assessed (`❓`) / Planned (`⬜`)] | [`flow.md`](flow.md) |
 
-### Proposal-defined architecture in one paragraph
+### Architecture summary in one paragraph
 
-The proposed client is [CLIENT_ARCHITECTURE_SUMMARY]. [BACKEND_SUMMARY]. [DATA_SUMMARY]. [EXTERNAL_SERVICE_SUMMARY]. The proposal does not define the exact API contracts, database schema, or protocol interfaces.
+[CLIENT_OR_INTERFACE_SUMMARY]. [BACKEND_OR_CORE_LOGIC_SUMMARY]. [PERSISTENCE_SUMMARY_OR_NONE]. [EXTERNAL_INTEGRATIONS_OR_NONE]. Exact contracts, schemas, and controls live in [`sad.md`](sad.md), [`api.md`](api.md), [`data-model.md`](data-model.md), and [`security.md`](security.md).
 
 ### Core workflow at a glance
 
-1. [OPERATOR_ROLE] creates a [PROGRAM_OR_PROJECT].
-2. [USERS] are registered and verified using [VERIFICATION_INPUTS].
-3. Approved [USERS] are assigned [ENTITLEMENT] under the [PROGRAM].
-4. The [OPERATOR] initiates [ACTION], causing [OUTCOME].
-5. [PARTICIPANTS] receive [NOTIFICATION] that [EVENT] has occurred.
-6. [TRANSACTING_PARTY] [TRANSACTION_ACTION] and the record is confirmed.
-7. [OVERSIGHT_PARTY] monitors operations through the [DASHBOARD].
+1. [ACTOR_1] [ACTION_1].
+2. [SYSTEM_OR_ACTOR] [ACTION_2].
+3. [SYSTEM_OR_ACTOR] [ACTION_3].
+4. [OUTCOME_AND_OBSERVABILITY_OR_OUTPUT].
 
 ### Scope and status truth table
 
-| Capability | Defined by the proposal | Built or deployed |
+| Capability | In source scope? | Implementation status |
 |---|---:|---:|
-| [FEATURE_1] | Yes | Not stated |
-| [FEATURE_2] | Yes | Not stated |
-| [FEATURE_3] | Yes | Not stated |
-| [FEATURE_4] | Yes | Not stated |
-| [FEATURE_5] | Yes | Not stated |
+| [FEATURE_1] | Yes | [✅ / 🟡 / ⬜ / ❓ — see `flow.md`] |
+| [FEATURE_2] | Yes | [STATUS] |
+| [FEATURE_3] | Yes | [STATUS] |
 
-### Team named in the proposal
+### Team / maintainers
 
-The proposal lists the following contributors:
-
-| Team | Member | Role in source |
+| Team / Owner | Member | Responsibility |
 |---|---|---|
-| [TEAM_NAME] | [MEMBER_1] | Not stated |
-| [TEAM_NAME] | [MEMBER_2] | Not stated |
+| [TEAM_NAME] | [MEMBER_1] | [ROLE_OR_TBD] |
+| [TEAM_NAME] | [MEMBER_2] | [ROLE_OR_TBD] |
 
 ---
 
-## 1. Where We Started: The Proposal Context
+## 1. Context & Source Basis
 
-[PROJECT_NAME] appears in a written proposal submitted by **[TEAM_NAME]** for **[COMPETITION_OR_CONTEXT]** under the title:
+[PROJECT_NAME] originates from [SOURCE_TYPE: brief / discovery / existing codebase] owned by **[TEAM_NAME]** ([CONTEXT_OR_NONE]):
 
 > **[PROJECT_NAME] — [PROJECT_TAGLINE]**
 
-The proposal establishes the product concept, problem framing, feature set, target users, proposed technology stack, rationale for technology choices, comparative positioning, and aligned goals.
+What is **not** established by the source (kept as `Open`, `TBD`, `Not stated`, or `❓`—never invented):
 
-The source does **not** document:
-
-- the date [PROJECT_NAME] was conceived;
-- a research methodology or external research sources;
-- event dates or prize details;
-- development milestones or ownership by team member;
-- implementation, testing, deployment, or production status;
-- partner agreements or integrations;
-- a readable textual business-model description; or
-- formal product decisions made after the proposal.
-
-Those omissions are preserved as omissions in this foundation rather than filled from other project documents.
+- [UNKNOWN_OR_UNSTATED_ITEMS: e.g., deployment targets, SLAs, retention windows, pricing, or unverified test coverage].
 
 ---
 
@@ -277,134 +257,91 @@ These are intended outcomes, not measured results. The proposal supplies no KPI 
 
 ### 7.5 Business model
 
-Canonical home: [`bpd.md`](bpd.md) §4. This section records only what the source brief states.
-
-The proposal contains a **Business Model** section but the textual content does not state pricing, fees, subscriptions, licensing, funding sources, or revenue allocation.
-
-Accordingly:
-
-- no monetization model is canonical in this foundation;
-- no participant should be assumed to pay a fee;
-- no financial projection should be inferred; and
-- the business model remains **TBD** pending an explicit textual decision from the team.
+Canonical home: [`bpd.md`](bpd.md) §4 (write `N/A — [REASON]` for non-commercial tools or libraries). Record only source-backed or decided commercial terms here; leave undecided elements **TBD**.
 
 ---
 
 ## 8. Target Users and Participants
 
-The proposal names [N] participant groups without ranking them as primary, secondary, or later-phase markets.
+List participant groups from the source without inventing partnerships or deployment claims.
 
 ### 8.1 [USER_GROUP_1]
 
 - [USER_ENTITY_1]
 - [USER_ENTITY_2]
 
-Naming these as target users does not establish endorsement, integration, partnership, procurement, or a pilot.
-
-### 8.2 [USER_GROUP_2]
+### 8.2 [USER_GROUP_2] (Optional)
 
 - [USER_ENTITY_3]
-- [USER_ENTITY_4]
 
-These are target examples in the proposal, not confirmed customers or partners.
+## 9. Proposed Technology and Constraints
 
-### 8.3 [USER_GROUP_3]
+Canonical stack & trade-offs live in [`sad.md`](sad.md) §2; resolved versions live in [`evidence.md`](evidence.md) §5. Summarize only high-level source constraints here:
 
-- [USER_ENTITY_5]
-- [USER_ENTITY_6]
-
----
-
-## 9. Proposed Technology and Architecture
-
-### 9.1 Technology stack stated in the proposal
-
-| Layer | Technology | Proposed role |
-|---|---|---|
-| [LAYER_1] | [TECH_1] | [ROLE_1] |
-| [LAYER_2] | [TECH_2] | [ROLE_2] |
-| [LAYER_3] | [TECH_3] | [ROLE_3] |
-| [LAYER_4] | [TECH_4] | [ROLE_4] |
-
-### 9.2 Security, privacy, and audit intent
-
-- [SECURITY_INTENT_1]
-- [SECURITY_INTENT_2]
-- [PRIVACY_INTENT]
+- [CONSTRAINT_OR_STACK_DRIVER_1]
+- [CONSTRAINT_OR_SECURITY_INTENT]
 
 ---
 
-## 10. Why [KEY_TECHNOLOGY], According to the Proposal
+## 10. Key Technology Rationale (Optional)
 
-The proposal selects [KEY_TECHNOLOGY] because it is presented as [RATIONALE].
+> Write `N/A — standard stack choices documented in sad.md §2` if no single technology drives the product thesis.
 
-The stated benefits are:
-
-- [BENEFIT_1];
-- [BENEFIT_2];
-- [BENEFIT_3]; and
-- [BENEFIT_4].
-
-These are proposal claims. The source provides no benchmark, test, or comparison with alternatives.
+[KEY_TECHNOLOGY] is selected because [RATIONALE]. Stated assumptions/constraints: [BENEFITS_OR_CONSTRAINTS]. Treat unbenchmarked performance claims as `Not validated` until measured in [`evidence.md`](evidence.md) §3.
 
 ---
 
-## 11. Competitive Positioning
+## 11. Competitive Positioning (Optional)
 
-The proposal provides the following capability comparison. It is reproduced as proposal positioning, not as an independently validated market analysis.
+> Write `N/A — internal tool / no competitive comparison needed` if not applicable.
+
+[POSITIONING_SUMMARY_OR_N/A]. Comparisons remain positioning until competitors, criteria, and dated sources are recorded in [`evidence.md`](evidence.md) §3.
 
 | Capability | [ALTERNATIVE_1] | [ALTERNATIVE_2] | [PROJECT_NAME] |
 |---|---:|---:|---:|
-| [CAPABILITY_1] | Limited | No | Yes |
-| [CAPABILITY_2] | No | Limited | Yes |
-| [CAPABILITY_3] | No | No | Yes |
-
-The proposal does not name specific competitors, comparison criteria, research dates, or evidence.
+| [CAPABILITY_1] | [STATUS] | [STATUS] | [STATUS] |
 
 ---
 
-## 12. Goal Alignment Named in the Proposal
+## 12. Goal Alignment (Optional)
 
-[PROJECT_NAME] is aligned in the proposal with:
+> Write `N/A — [REASON]` if not applicable.
+
+[PROJECT_NAME] aligns with:
 
 - **[GOAL_1]** — [GOAL_1_DESCRIPTION]
 - **[GOAL_2]** — [GOAL_2_DESCRIPTION]
-- **[GOAL_3]** — [GOAL_3_DESCRIPTION]
 
-The source lists these alignments but does not define outcome indicators, measurement methods, or reporting commitments.
+Only claim measured impact when indicator definitions and baselines exist in [`evidence.md`](evidence.md) §3.
 
 ---
 
-## 13. What [PROJECT_NAME] Is Not
+## 13. Non-Goals & Operating Boundaries
 
-| Boundary | Source-backed reason |
+| Boundary | Reason / source |
 |---|---|
-| Not merely a [NARROW_FUNCTION] | The proposal explicitly contrasts [PROJECT_NAME] with [ALTERNATIVES] |
-| Not a [LIMITED_FRAMING] | The proposal defines the full [DOMAIN] lifecycle |
-| Not evidenced as a production system by this document | The factual source is a written proposal and states no implementation status |
-| Not evidenced as integrated with named organizations | Organizations are named as target users, not confirmed partners |
+| [NON_GOAL_1] | [REASON] |
+| [NON_GOAL_2] | [REASON] |
+| Runtime/deployment status comes from [`flow.md`](flow.md) and [`ops.md`](ops.md) | Foundation prose alone does not establish live status |
+| Named entities are prospective targets until dated agreements exist | [`evidence.md`](evidence.md) §6 |
 
 ---
 
 ## 14. Open Decisions and Living Questions
 
-The following questions arise directly from gaps in the proposal. Their presence does not imply an answer.
+List project-relevant open questions here and prune irrelevant rows. Their presence does not imply an answer.
 
-| # | Decision area | Current source posture | Why it must be resolved |
+| # | Decision area | Current posture | Why it must be resolved |
 |---:|---|---|---|
-| Q1 | Current implementation status | Not stated | Prevents proposal features from being mistaken for shipped capabilities |
-| Q2 | MVP scope and feature priority | All items are called core; no release cut is defined | Determines build sequence and acceptance criteria |
-| Q3 | [USER_TYPE] identity policy | [VERIFICATION_INPUTS] are named | Required to define mandatory evidence, exceptions, consent, and review |
-| Q4 | External record integrations | [EXTERNAL_RECORDS] are named | Must distinguish manual evidence from authorized live integration |
-| Q5 | [CORE_INSTRUMENT] representation | [TECHNOLOGY] is selected | Determines contracts, balances, transfers, and audit events |
-| Q6 | [PARTNER] accreditation | [PARTNER] are required | Needs onboarding, due diligence, and settlement terms |
-| Q7 | Business model | No textual terms stated | Required for sustainability, procurement, fees, and stakeholder incentives |
-| Q8 | Analytics definitions | [N] metrics are named | Needs formulas, event sources, and aggregation windows |
-| Q9 | Accessibility and language support | Target users include [ACCESSIBILITY_GROUPS] | Product behavior and supported languages are not specified |
-| Q10 | Deployment and operations | Not stated | Needs environments, monitoring, backup, recovery, and incident ownership |
-| Q11 | Success metrics | Outcomes are qualitative | Needs baselines, targets, measurement periods, and pilot acceptance gates |
-| Q12 | Legal, policy, and procurement review | Not stated | Identity, payments, and any regulated activity require explicit review before production claims |
-| Q13 | Team roles and decision ownership | Contributors are listed without roles | Needed to assign the unresolved decisions and implementation work |
+| Q1 | Scope & MVP release cut | [POSTURE] | Determines build sequence and acceptance criteria |
+| Q2 | Identity, tenancy, & authorization policy | [POSTURE] | Required before implementing accounts or multi-tenant isolation |
+| Q3 | External integrations & failure posture | [POSTURE] | Defines contracts, timeouts, retries, and fallbacks |
+| Q4 | Data classification, retention, & deletion | [POSTURE] | Required for schema, backups, and privacy compliance |
+| Q5 | Commercial model (if applicable) | [POSTURE or N/A] | [`bpd.md`](bpd.md) §4 |
+| Q6 | Accessibility & localization targets | [POSTURE or N/A] | [`dsd.md`](dsd.md) §7 |
+| Q7 | Hosting, observability, backup/restore, & incident ownership | [POSTURE] | [`ops.md`](ops.md) |
+| Q8 | Legal, privacy, & security review ownership | [POSTURE] | [`security.md`](security.md) §9 |
+| Q9 | Decision ownership & approvers | [POSTURE] | [`adr/README.md`](adr/README.md) §4 |
 
 ### 14.1 Resolution tracker
 
@@ -421,7 +358,3 @@ Resolve each question as an [ADR](adr/README.md). Delete questions that do not a
 | Q7 | Open | — | — |
 | Q8 | Open | — | — |
 | Q9 | Open | — | — |
-| Q10 | Open | — | — |
-| Q11 | Open | — | — |
-| Q12 | Open | — | — |
-| Q13 | Open | — | — |

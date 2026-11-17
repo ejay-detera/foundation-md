@@ -27,28 +27,28 @@ flowchart TB
     S1["([ROLE_1])"]
     S2["([ROLE_2])"]
   end
-  S0 --> A1["✅ [AUTH_SCREEN_OR_ENDPOINT]"]
-  S1 --> B1["✅ [ROLE_1_FEATURE]"]
+  S0 --> A1["[STATUS] [AUTH_SCREEN_OR_ENDPOINT]"]
+  S1 --> B1["[STATUS] [ROLE_1_FEATURE]"]
   S1 --> B2["⬜ [ROLE_1_PLANNED_FEATURE]"]
-  S2 --> C1["✅ [ROLE_2_FEATURE]"]
+  S2 --> C1["[STATUS] [ROLE_2_FEATURE]"]
   S2 --> C2["🟡 [ROLE_2_SIMULATED_FEATURE]"]
 ```
 
 ## 2. Product Journey
 
-Replace lane names and steps with your lifecycle. Keep a mark on every node.
+Replace lane names and steps with your lifecycle. Keep a mark from [`grounding.md`](grounding.md) §3 (`✅ 🟡 ⬜ ❓ ❌`) on every node; never leave preset `✅` on unverified features.
 
 ```mermaid
 flowchart LR
   subgraph A ["A — Onboard"]
-    A1["✅ [STEP]"]
-    A2["✅ [STEP]"]
+    A1["[STATUS] [STEP]"]
+    A2["[STATUS] [STEP]"]
   end
   subgraph B ["B — Configure"]
-    B1["✅ [STEP]"]
+    B1["[STATUS] [STEP]"]
   end
   subgraph C ["C — Operate"]
-    C1["✅ [STEP]"]
+    C1["[STATUS] [STEP]"]
     C2["⬜ [PLANNED_STEP]"]
   end
   subgraph D ["D — Assure / Report"]
@@ -79,12 +79,13 @@ Setup, seeds, and demo accounts: [`build.md`](build.md).
 
 ## 4. Feature Scope Matrix
 
-| Capability | Priority | Status | Where (path or table) | Verified by |
+| Capability | Priority | Status | Where (path or table) | Verified by (test/cmd, scope, rev, env) |
 |---|---|---|---|---|
-| [CAPABILITY_1] | Must | ✅ | `[PATH]` | [TEST_ID or command] |
+| [CAPABILITY_1] | Must | [STATUS: ✅ / 🟡 / ⬜ / ❓] | `[PATH]` | [TEST_ID or cmd · scope · rev · env] |
 | [CAPABILITY_2] | Should | 🟡 gated | `[PATH]`; blocked by [GATE] | — |
 | [CAPABILITY_3] | Should | 🟡 simulated | `[PATH]` | — |
 | [CAPABILITY_4] | Could | ⬜ planned | No code | — |
+| [CAPABILITY_5] | — | ❓ not assessed | `[PATH or TBD]` | — |
 | [OUT_OF_SCOPE_1] | — | ❌ | [REASON] | — |
 
 Keep this table in step with [`prd.md`](prd.md) §3.
@@ -103,8 +104,8 @@ Canonical roadmap is [`prd.md`](prd.md) §9. This section shows status only.
 
 ```mermaid
 flowchart LR
-  subgraph now ["Built"]
-    N1["✅ [CAPABILITY]"]
+  subgraph now ["Built / Verified"]
+    N1["[STATUS] [CAPABILITY]"]
   end
   subgraph next ["Planned"]
     P1["⬜ [ROADMAP_ITEM_1]"]
@@ -121,10 +122,10 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  U1["[ROLE_1]"] -->|"✅ [ACTIONS]"| APP["[PROJECT_NAME]"]
+  U1["[ROLE_1]"] -->|"[STATUS] [ACTIONS]"| APP["[PROJECT_NAME]"]
   U2["[ROLE_2]"] -->|"🟡 [ACTIONS]"| APP
   U3["[ROLE_3]"] -.->|"⬜ not implemented"| APP
-  APP -->|"✅ [INTEGRATION]"| X["[EXTERNAL_SERVICE]"]
+  APP -->|"[STATUS] [INTEGRATION]"| X["[EXTERNAL_SERVICE]"]
 ```
 
 ## 8. Verification Commands

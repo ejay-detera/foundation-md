@@ -20,22 +20,28 @@
 
 ---
 
-## 1. Design Philosophy
+## 1. Design Philosophy & Surface Brief
 
-**Audience:** [N] audiences in one [CLIENT_TYPE]: [AUDIENCE_DESCRIPTIONS]. Clarity outranks personality.
+> **No UI in this project?** Replace this file's body with `N/A — headless / CLI / library`.
+
+**Surface brief** (repeat per surface):
+
+| Surface | Mode (`Persuade` / `Experience` / `Operate` / `Read`) | Audience & task | Primary action | Visual authority & devices | Success condition |
+|---|---|---|---|---|---|
+| [SURFACE_1] | [MODE] | [AUDIENCE + TASK] | [PRIMARY_CTA] | `[THEME_FILE_PATH]` · [COMPACT / WIDE] | [USER_OUTCOME] |
 
 1. **Legibility before decoration.** High-contrast text on [BACKGROUND]; brand color carries meaning, not mood.
 2. **[PRIMARY_COLOR] means action and identity; [SECONDARY_COLOR] means active or selected.**
 3. **One primary action per screen.** Irreversible or high-impact steps are explicit and confirmable, never incidental taps.
 4. **[Wizards over dense forms / other principle].** [REASON]
-5. **State is visible.** Every in-progress item shows where it is (for example prepared, submitted, confirmed, failed).
-6. **[ENVIRONMENT_DISCLAIMER: say when data is simulated].**
+5. **State is visible.** Every surface defines loading, empty, error, validation, denial, success, long-content/overflow, offline/stale (if applicable), and destructive states—never only the ideal screenshot. Every visible control acts or explains why it is disabled.
+6. **Truthful content only.** No fabricated metrics, testimonials, customer logos, ratings, or fake product screenshots. Label prototype fixtures explicitly (`[ENVIRONMENT_DISCLAIMER]`); loading placeholders must never resemble measured business data.
 
-**Avoid:** dense grids on small screens; color as the only signal; motion that competes with reading; ambiguity about whether something is real.
+**Avoid:** dense grids on small screens; color as the only signal; motion that delays content or competes with reading; ambiguity about whether something is real.
 
 ### 1.1 Craft Floor & Anti-Slop Rules (The Don'ts)
 
-Base design standard follows the **`impeccable`** craft floor and strict design-system token discipline (`[THEME_FILE_PATH]`). Avoid generic AI-slop patterns across all surfaces:
+Base design standard follows the **`impeccable`** craft floor and strict design-system token discipline (`[THEME_FILE_PATH]`). Any intentional project exception to a rule below must be explicit, justified, and reviewed. Avoid generic AI-slop patterns across all surfaces:
 
 **Hierarchy, Content & Layout**
 - **Show the actual product:** Use real UI, artifacts, and domain content—never abstract blobs, decorative mockups, or generic hero-metric cards.
@@ -145,11 +151,8 @@ Structural rules are enforced by `AGENTS.md`.
 
 ### 4.1 Structure
 
-- A screen or component beyond about 150 lines splits into a feature folder.
-- Screens own state, effects, and data; render is a short composition.
-- Sub-components take props and emit callbacks; modals own their form state.
-- Shared UI in `src/components/shared/`; shared types in `src/types/[domain].ts`.
-- Functional components with hooks. No `any`.
+- Follow the cohesion, framework-boundary, and type-ownership rules in [`AGENTS.md`](../AGENTS.md) §4 (split when responsibility, state ownership, or testability warrants it—not by blind line count).
+- Keep view shells focused on composition and state wiring; sub-components accept props/callbacks cleanly; shared UI lives in `[SHARED_UI_PATH]`.
 
 ### 4.2 Buttons
 
@@ -165,17 +168,11 @@ Minimum target [SIZE]. High-impact submits show an in-flight state and cannot be
 
 ### 4.3 Inputs, cards, forms
 
-Inputs: validation message below the field; never color-only errors. Cards: [RADIUS], [FILL], [PADDING_TOKEN]; do not wrap content in nested cards when spacing suffices, and follow `inner radius = outer - padding`. Never use filler or pill badges as card kickers.
+Inputs: validation message below and programmatically associated with the field; never color-only errors. Cards: [RADIUS], [FILL], [PADDING_TOKEN]; do not wrap content in nested cards when spacing suffices, and follow `inner radius = outer - padding`. Never use filler or pill badges as card kickers. Form tooling choice lives in [`sad.md`](sad.md) §2 (and follows §6.2 Surface-Mode Presets).
 
-**Form tooling (JavaScript / TypeScript frontend, if applicable):**
-- Use **FormKit** (`@formkit`) for structured form composition, schema-driven fields, accessibility attributes, and validation handling.
+### 4.4 Full UI State Coverage & Status Representation
 
-**Form tooling (JavaScript / TypeScript frontend):**
-- Use **FormKit** (`@formkit`) for structured form composition, schema-driven forms, accessibility attributes, and robust validation handling.
-
-### 4.4 Status representation
-
-Every status pairs a **label** with a **shape or icon**, never color alone. State names come from [`glossary.md`](glossary.md) §3.
+Every screen/control handles **loading, empty, error, validation, denial, success, long content/overflow, offline/stale (if applicable), and destructive confirmation**. Every status pairs a **label** with a **shape or icon**, never color alone. State names come from [`glossary.md`](glossary.md) §3.
 
 | State | Presentation |
 |---|---|
@@ -202,38 +199,39 @@ Every status pairs a **label** with a **shape or icon**, never color alone. Stat
 
 ---
 
-## 6. Motion
+## 6. Motion & Surface-Mode Presets
 
-[ANIMATION_LIBRARY] [VERSION or none]. Motion signals state change, animates useful feedback, and smooths delivery; it never decorates.
+[ANIMATION_LIBRARY or None] [VERSION or N/A]. Motion communicates state change and useful feedback; it never decorates, delays access to content, or forces blocking entrance sequences.
 
 ### 6.1 Loading States & Useful Feedback
-- **Smooth initial loading:** Website/app initial load and route transitions must feel smooth via non-blocking staggered reveals and explicit loading states, with zero cumulative layout shift (CLS) or abrupt asset pops.
-- **Useful feedback only:** Animate hover/press confirmation, layout changes, and async progress; ban perpetual idle loops.
-- **Reduced motion:** Respect `prefers-reduced-motion`; replace positional movement with subtle opacity fades.
+- **Non-blocking loading states:** Initial load and route transitions show immediate structure (skeleton/progressive reveal) without blocking interaction or mimicking real business metrics. Measure layout stability (CLS) in verification—never assert zero layout shift without measurement.
+- **Useful feedback only:** Animate hover/press confirmation, layout shifts, and async progress; ban perpetual decorative loops.
+- **Reduced motion:** Respect `prefers-reduced-motion`; replace positional movement with subtle opacity fades or disable motion entirely where appropriate.
 
 | Interaction | Guidance |
 |---|---|
-| Initial load / async state | Smooth, non-blocking reveal or skeleton; zero layout jump |
+| Initial load / async state | Immediate non-blocking reveal or skeleton; layout stability measured |
 | Press feedback | Immediate, subtle |
 | Step transition | Directional, short |
 | In-flight high-impact action | Persistent labeled progress; no unlabeled spinner |
 | Success | Brief; no looping celebration |
 
-### 6.2 Frontend Motion Stack (JavaScript / TypeScript Frontend, if applicable)
-When the project uses a JavaScript/TypeScript web frontend:
-- **Lenis (`lenis`):** Smooth momentum scrolling.
-- **GSAP (`gsap`):** Orchestrated initial load timelines, sequences, and keyframe animations.
-- **Motion (`motion` / Framer Motion):** Declarative layout motion, mount/unmount transitions, and gestures.
+### 6.2 Surface-Mode Stack Preset (Optional — JS/TS Web Only)
+Package selection lives in [`sad.md`](sad.md) §2; apply tooling strictly by surface mode:
+- **Persuade / Experience surfaces** (marketing, landing, showcases): `Lenis` (`lenis` smooth scroll), `GSAP` (`gsap` orchestrated timelines), `Motion` (`motion` layout/gestures), and `FormKit` (`@formkit`) where justified by interaction requirements.
+- **Operate / Read surfaces** (dashboards, admin, docs, or native/non-JS clients): preserve native platform scrolling, lightweight CSS/platform transitions, and native/framework form primitives.
 
 ---
 
-## 7. Accessibility
+## 7. Accessibility & Rendered Review
 
-**Committed:** [TARGET_SIZE] targets; label plus shape for every status; plain-language errors; a fallback so no user is locked out; readable line length; safe-area and responsive layout.
+Target standard: **[WCAG 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/) Level [A / AA] (or platform equivalent — state criteria explicitly)**.
 
-**Not yet verified** (do not claim): WCAG [LEVEL] contrast audit ([COLOR_PAIRS]); screen-reader label coverage; large-text behavior; language support beyond [DEFAULT_LANGUAGE].
+**Committed:** `[TARGET_SIZE: e.g., 44×44 pt/dp/CSS px]` platform touch targets (note: platform policy, not a universal WCAG AA rule); full keyboard navigation and visible focus; semantic names and `aria-describedby` error association; dialog focus trap and focus restoration; label plus shape for every status; plain-language errors; text resizing (`200%` / dynamic type) and responsive reflow; `prefers-reduced-motion` support; readable line length; safe-area layout.
 
-Full accessibility needs testing with assistive technology and expert review. Checks: [`test-plan.md`](test-plan.md) §1.
+**Not yet verified** (do not claim): WCAG [LEVEL] contrast audit ([COLOR_PAIRS]); screen-reader pass; large-text/reflow audit; language support beyond [DEFAULT_LANGUAGE].
+
+Full accessibility and visual verification requires testing actual renders across supported compact and wide viewports (recording route, viewport/device, theme, build revision, findings, and retest—never pass UI on compilation or happy-path screenshots alone). Checks: [`test-plan.md`](test-plan.md) §1 & §6.
 
 ---
 
@@ -252,11 +250,13 @@ Full accessibility needs testing with assistive technology and expert review. Ch
 
 ## Self-Check
 
+- [ ] Surface brief & Surface-Mode Preset defined (§1, §6.2)
 - [ ] Every token traced to `[THEME_FILE_PATH]`
 - [ ] Supported mode stated; other mode marked TBD with exit criteria
+- [ ] Full UI state matrix (loading, empty, error, denial, overflow, offline) defined per surface
 - [ ] Navigation documented per shell
 - [ ] Status names match the glossary
 - [ ] Display font limited to display use
-- [ ] Accessibility "not yet verified" list kept honest
-- [ ] Anti-slop bans enforced (§1.1): no filler/pill badges, redundant labels, random italics, decorative mono, `FIG//`, gradients, glassmorphism, or emoji icons
+- [ ] Accessibility "not yet verified" list kept honest; rendered review recorded in [`test-plan.md`](test-plan.md) §6
+- [ ] Anti-slop bans enforced (§1.1): no filler/pill badges, redundant labels, random italics, decorative mono, `FIG//`, gradients, glassmorphism, fabricated metrics/screenshots, or emoji icons
 - [ ] Concentric radii (`inner = outer - padding`), `tabular-nums`, balanced headlines, contrast thresholds, and loading states verified

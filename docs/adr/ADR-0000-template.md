@@ -8,6 +8,8 @@
 | Answers | `foundation.md` §14 Q[N] / [OTHER_TRIGGER] |
 | Supersedes | — |
 | Affects | [DOCS_AND_SECTIONS] |
+| Affected boundaries (if any) | [Security / API / Data model / N/A] |
+| Rollout / compatibility (if any) | [Migration / deprecation note / N/A] |
 
 ## Context
 
@@ -44,6 +46,6 @@ We will [DECISION]. [One paragraph of reasoning.]
 
 - [OPTION] — rejected because [REASON].
 
-## Verification
+## Verification and Revisit Trigger
 
-How we will know this decision is working, or when to revisit it: [TRIGGER_OR_METRIC — mark `TBD` if undefined].
+How we will know this decision is working, or what event/measurement triggers a revisit: [TRIGGER_OR_METRIC — mark `TBD` if undefined]. Omit fields above marked `if any` when irrelevant to small decisions.

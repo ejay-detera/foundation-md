@@ -72,15 +72,15 @@ Names and purpose only. **Never a value.**
 [RUN_COMMAND_PER_PLATFORM]
 ```
 
-**Demo accounts** (seeded, non-production only; never reuse these credentials anywhere real):
+**Demo / seed accounts** (local/non-production only; **never store credential values or passwords in repository docs**—reference local seed script or git-ignored `[LOCAL_SECRET_FILE]`):
 
-| Role | Email | Password |
+| Role | Identifier / email | Credential source |
 |---|---|---|
-| [ROLE_1] | [EMAIL] | [DEMO_PASSWORD] |
+| [ROLE_1] | [EMAIL_OR_USERNAME] | `[SEED_SCRIPT_OR_LOCAL_ENV_VAR]` |
 
 ## 6. Validation
 
-Run before every pull request. Zero errors, zero warnings.
+Run applicable checks before every pull request. Mark inapplicable commands `N/A — [REASON]`. Report **actual** exit status, environment, and revision; never report unexecuted placeholder commands or unavailable tools as passing.
 
 ```bash
 [LINT_COMMAND]
@@ -123,24 +123,28 @@ Honest list. Remove an item only when resolved.
 | 1 | [ISSUE] | [IMPACT] | ⚠️ Open |
 | 2 | [ISSUE] | [IMPACT] | ✅ Resolved [DATE] |
 
-## 9. Code Patterns
+## 9. Code Patterns and Economy
 
-Reuse before writing. Check `src/services/`, `src/hooks/`, `src/types/`, `src/components/shared/`, and `[BACKEND_PATH]/_shared/` first.
+Reuse order: **existing project code → platform/standard library → installed dependency → smallest justified new implementation**. Check `[SERVICES_PATH]`, `[HOOKS_OR_STATE_PATH]`, `[TYPES_OR_CONTRACTS_PATH]`, `[SHARED_UI_PATH]`, and `[BACKEND_SHARED_PATH]` before writing new code.
 
-**Add a feature end to end**
+- **Cohesion & module boundaries:** Treat large files as a review trigger for responsibility, state ownership, and independent testability—not a blind line-count quota that splits code into thin wrapper files.
+- **Types & failure paths:** Keep types close to their owner; share stable contracts that have real consumers. Never add caches, retries, parallelism, or silent fallback values without explicit consistency/failure handling.
+- **Shortcuts ledger:** Record justified shortcuts with owner, limit, and upgrade trigger (`shortcut:` comment or §8). Never defer trust-boundary validation, security, data-loss protection, or accessibility.
 
-1. Types in `src/types/[domain].ts`.
-2. Data access in `[SERVICES_PATH]/[name]-service.ts`.
-3. Loading and error state in `[HOOKS_PATH]/use-[name].ts`.
-4. Screen composes; sub-components receive props and emit callbacks.
-5. Backend and API change: [`api.md`](api.md) updated.
+**Add a feature end to end** (adapt paths to the chosen framework)
+
+1. Domain contracts/types in `[TYPES_OR_CONTRACTS_PATH]`.
+2. Data access / service logic in `[SERVICES_PATH]`.
+3. Async, loading, and error states in `[STATE_OR_CONTROLLER_PATH]`.
+4. UI/handler composes sub-units cleanly (`dsd.md` §4.1).
+5. Backend/API change: [`api.md`](api.md) updated and negative/auth tests added.
 6. Test at the right level; update [`test-plan.md`](test-plan.md) §3.
 
-**Add a database invariant**
+**Add a database invariant** (write `N/A — no database` if none)
 
 1. Migration in `[MIGRATIONS_PATH]/`.
 2. Verify with `[MIGRATION_TEST_COMMAND]`.
-3. Update [`data-model.md`](data-model.md) §5.
+3. Update [`data-model.md`](data-model.md) §5 (including indexes and RLS/access checks).
 
 Active modules add patterns here: [`modules/`](modules/). Example: [`payments-ledger.md`](modules/payments-ledger.md) §3.
 

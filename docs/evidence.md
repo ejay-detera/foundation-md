@@ -39,43 +39,45 @@
 
 ## 3. Claims Ledger
 
-Every number, comparison, regulatory statement, and performance figure used anywhere in the suite.
+Scope this ledger to **empirical, business, comparative, regulatory, and performance claims**. Section numbers, identifiers, syntax examples, and explicitly chosen policy thresholds are not measurements; record a policy target or estimate with its decision owner, basis, uncertainty, and validation plan rather than labeling it an observed result.
 
-| ID | Claim | Type | Used in | Source | Status | Verified | Re-verify by |
+| ID | Claim | Type | Used in (dependents) | Source | Status | Verified (rev / env / date) | Re-verify by |
 |---|---|---|---|---|---|---|---|
-| C-01 | [CLAIM_TEXT] | [Number / Comparison / Regulatory / Performance] | [DOC §] | S-[NN] | **Validated** / **Not validated** | [DATE] | [DATE] |
+| C-01 | [CLAIM_TEXT] | [Number / Comparison / Regulatory / Performance] | [DOC §] | S-[NN] | **Validated** / **Not validated** | [REV / ENV / DATE] | [DATE] |
 
 ---
 
 ## 4. Assumptions Register
 
-| ID | Assumption | Why assumed | Risk if wrong | Validate by | Owner | Status |
-|---|---|---|---|---|---|---|
-| A-01 | [ASSUMPTION] | [REASON] | [IMPACT] | [DATE_OR_EVENT] | [OWNER] | Open / Validated / Invalidated |
+| ID | Assumption | Why assumed | Risk if wrong | Validate by | Owner | Affected dependents | Status |
+|---|---|---|---|---|---|---|---|
+| A-01 | [ASSUMPTION] | [REASON] | [IMPACT] | [DATE_OR_EVENT] | [OWNER] | [DOCS / REQS / TESTS] | Open / Validated / Invalidated |
 
-Rules: an assumption that blocks a P1 story must be validated or escalated before the story starts. An **Invalidated** assumption triggers a check of every document it was used in.
+Rules: an assumption that blocks a P1 story must be validated or escalated before the story starts. An **Invalidated** or stale assumption triggers a review of every listed dependent requirement, document, control, and test.
 
 ---
 
 ## 5. Verified Technical References
 
-Pinned versions come from the **lockfile**, not from memory. Re-verify after any dependency change.
+Resolved versions come from the **lockfile** (not manifest compatibility ranges or memory) and note deployed runtime versions where they differ. Re-verify after any dependency change.
 
-| Package / Service | Pinned version | Lockfile | Official docs (versioned) | Verified | Version-specific notes |
+| Package / Service | Resolved version | Lockfile / provenance | Official docs (versioned) | Verified (rev / date) | Version-specific notes |
 |---|---|---|---|---|---|
 | [PACKAGE_1] | [VERSION] | `[LOCKFILE_PATH]` | [DOCS_URL] | [DATE] | [BREAKING_CHANGES_OR_GOTCHAS] |
 | [FRAMEWORK] | [VERSION] | `[LOCKFILE_PATH]` | [DOCS_URL] | [DATE] | [NOTES] |
 | [EXTERNAL_API] | [API_VERSION] | — | [DOCS_URL] | [DATE] | [NOTES] |
 
+Also record accepted official references (e.g., OWASP ASVS, OpenAPI, RFC 9110/9457, WCAG 2.2) with verification dates here when relied upon by the project.
+
 ---
 
 ## 6. Entity Register
 
-Organizations, agencies, vendors, and people named anywhere in the suite.
+Organizations, agencies, vendors, and people named anywhere in the suite. Separate **entity identity** (an official source verifies the entity exists) from **relationship status** (never imply customer/partner status without dated evidence).
 
 | Entity | Category | Relationship status | Evidence | Date | Notes |
 |---|---|---|---|---|---|
-| [ENTITY_1] | [Customer / Partner / Vendor / Regulator / Competitor] | **Prospective target** | None | [DATE] | No agreement, conversation of record, or endorsement |
+| [ENTITY_1] | [Customer / Partner / Vendor / Regulator / Competitor] | **Prospective target** | None (or S-[NN] for public identity) | [DATE] | No agreement, conversation of record, or endorsement |
 
 Allowed statuses, in order: **Prospective target** → **In conversation** (dated record) → **Agreement signed** (document reference). Only the last may be called a partner or customer.
 

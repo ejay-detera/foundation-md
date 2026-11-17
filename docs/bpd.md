@@ -10,11 +10,11 @@
 
 ---
 
-> **Source-of-truth rule.** [`foundation.md`](foundation.md) is the canonical foundation document. Resolve conflicts there first, then propagate. Read `foundation.md`, then the rest of `docs/`, before reading code.
+> **Source-of-truth rule.** [`foundation.md`](foundation.md) is the canonical foundation document. Resolve conflicts there first, then propagate. Read `foundation.md` and [`grounding.md`](grounding.md) before filling commercial claims.
 >
-> **Evidence standard for this document.** One element of the business model is decided: [DECIDED_BUSINESS_MODEL_ELEMENT]. Everything else in commercial strategy is **open**. This document states what is decided, states what is open, and states what a defensible business plan still requires. It contains no projections. Full rules: [`grounding.md`](grounding.md).
-
-**Status legend:** defined in [`grounding.md`](grounding.md) §3. In this document ✅ means decided or built, ⬜ means open.
+> **Applicability & evidence standard.** Commercial applicability: **[Applicable / N/A — non-commercial internal tool or library]**. Separate **observed figures** (backed by [`evidence.md`](evidence.md) §3), **approved commercial targets** (with decision owner), and **labeled estimates**. Never present estimates or unverified defaults as facts.
+>
+> **Status legend:** defined strictly in [`grounding.md`](grounding.md) §3 (`✅ 🟡 ⬜ ❓ ❌`). Never redefine `✅` to mean "decided"; use `Decided` / `Approved` / `Open` for business-model decisions and reserve `✅` for built-and-verified capabilities.
 
 ---
 
@@ -56,9 +56,9 @@ The temptation in a pitch is to lead with the unbuilt features. The defensible s
 | [BOUNDARY_1] | **[BOUNDARY_1_DETAIL]** |
 | [BOUNDARY_2] | **[BOUNDARY_2_DETAIL]** |
 | [BOUNDARY_3] | 🟡 **[BOUNDARY_3_DETAIL]** |
-| Hosting | 🟡 [HOSTING_STATUS] |
-| Customers | ❌ Zero. No [CUSTOMER_TYPE] has deployed, piloted, procured, or endorsed [PROJECT_NAME] |
-| Revenue | ❌ Zero. No fee has been charged and no [CORE_FUNCTION] has occurred with real value |
+| Hosting | [HOSTING_STATUS: e.g., 🟡 Non-prod demo / ⬜ Not deployed / ✅ Production per [`ops.md`](ops.md)] |
+| Customers | [CUSTOMER_STATUS: e.g., Not stated / None confirmed as of DATE / N active per S-NN] |
+| Revenue | [REVENUE_STATUS: e.g., Not stated / None earned as of DATE / Observed per C-NN] |
 
 **State this first with any external audience** (investor, customer, evaluator). Finding it after a growth claim is far more damaging than leading with it.
 
@@ -108,10 +108,10 @@ Naming these is more useful than pretending they are handled:
 |---|---|
 | "[OBJECTION_1]" | Not yet. [HONEST_ANSWER_1] |
 | "[OBJECTION_2]" | Unknown. No legal review has been performed. |
-| "[OBJECTION_3]" | Today, nothing. [PLANNED_CAPABILITY] is planned with no code. |
-| "[OBJECTION_4]" | No. Zero customer deployments. |
-| "[OBJECTION_5]" | Approximately [FEE_AMOUNT]. The mechanics are undecided. |
-| "[OBJECTION_6]" | Unproven. No load testing has been done. |
+| "[OBJECTION_3]" | [ANSWER_3: e.g., Planned with no code (`⬜`) / Built (`✅`)] |
+| "[OBJECTION_4]" | [ANSWER_4: cite deployment evidence or `Not validated`] |
+| "[OBJECTION_5]" | [ANSWER_5: e.g., Target/estimate or `TBD`] |
+| "[OBJECTION_6]" | [ANSWER_6: e.g., Load/capacity unmeasured (`TBD`) or cite C-NN] |
 
 ---
 
@@ -119,13 +119,13 @@ Naming these is more useful than pretending they are handled:
 
 > **Canonical home of the business model.** [`foundation.md`](foundation.md) §7.5, [`brd.md`](brd.md) §8, and [`prd.md`](prd.md) §7 link here. Any price, fee, or projection needs a claims-ledger row ([`evidence.md`](evidence.md) §3) or stays `TBD`.
 
-### 4.1 What is decided ✅
+### 4.1 Decided commercial terms (`Approved`)
 
-[DECIDED_BUSINESS_MODEL_DESCRIPTION]
+[DECIDED_BUSINESS_MODEL_DESCRIPTION_OR_TBD]
 
 That is the entire decided commercial model. [REMOVED_CLAIMS_REFERENCE]
 
-### 4.2 What is open ⬜
+### 4.2 Open commercial questions (`Open` / `TBD`)
 
 Each item below changes the revenue model materially. None has been decided.
 
@@ -136,11 +136,9 @@ Each item below changes the revenue model materially. None has been decided.
 | 3 | [OPEN_QUESTION_3] | [WHY_IT_MATTERS_3] |
 | 4 | [OPEN_QUESTION_4] | [WHY_IT_MATTERS_4] |
 
-### 4.3 Unit economics — unknown
+### 4.3 Unit economics — [Observed / Labeled Estimate / Unknown]
 
-[FEE_DESCRIPTION] is a revenue line, not a margin. Nothing in this repository establishes cost per transaction. Before the model can be defended as sustainable, the following must be measured: [COST_ITEMS_LIST].
-
-**A pilot with real cost telemetry is the only way to close this.**
+[FEE_DESCRIPTION] is a revenue line, not a margin. State whether cost per transaction is observed ([`evidence.md`](evidence.md) §3), a labeled estimate, or unknown. Before defending sustainability, establish costs via supplier quotes, infrastructure pricing, or pilot telemetry: [COST_ITEMS_LIST].
 
 ---
 
@@ -148,15 +146,15 @@ Each item below changes the revenue model materially. None has been decided.
 
 What a buyer actually gets today, per role. Detail in [PRD](prd.md).
 
-### 5.1 [ROLE_1] ✅
+### 5.1 [ROLE_1] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 [ROLE_1_CURRENT_OFFERING]
 
-### 5.2 [ROLE_2] ✅ / 🟡
+### 5.2 [ROLE_2] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 [ROLE_2_CURRENT_OFFERING]
 
-### 5.3 [ROLE_3] ✅
+### 5.3 [ROLE_3] [STATUS: ✅ / 🟡 / ⬜ / ❓]
 
 [ROLE_3_CURRENT_OFFERING]
 
@@ -231,9 +229,9 @@ Judgment, not measurement.
 
 ## 9. Social Impact
 
-### 9.1 What the product does for people
+### 9.1 What the product is designed to do
 
-[IMPACT_DESCRIPTION]. These are design properties of the built system. They are not measured outcomes — no real [END_USER] has used [PROJECT_NAME].
+[IMPACT_DESCRIPTION]. Separate designed capabilities from measured field outcomes—cite [`evidence.md`](evidence.md) §3 for any real-user outcome or mark `Not measured`.
 
 ### 9.2 Goal alignment
 
@@ -251,7 +249,7 @@ In dependency order. Nothing here can be substituted with an estimate.
 2. **[FEE_OR_PRICING] mechanics** — the [N] decisions in §4.2, which together produce the first quotable price.
 3. **[PARTNER_TYPE]** — without one there is no [VALUE_CHAIN_ELEMENT].
 4. **Market sizing from the named inputs** in §3.1, sourced and dated.
-5. **Unit economics from pilot telemetry**, which is the only way to test whether the model is sustainable.
+5. **Unit economics verification** from supplier pricing, metered infra telemetry, or pilot measurements.
 6. **One pilot [CUSTOMER_TYPE]** with a measured baseline. Every impact and efficiency claim depends on it.
 7. **Metric definitions with an agreed event boundary**.
 8. **Monitoring and incident response** on the hosted environment.
@@ -268,4 +266,4 @@ In dependency order. Nothing here can be substituted with an estimate.
 - [ ] GTM expressed as a dependency sequence with exit criteria, not dates or client counts
 - [ ] Compliance stated as intent with outstanding reviews named
 - [ ] Legal, privacy, and procurement reviews outstanding
-- [ ] No pilot, customer, measured cost, or measured outcome exists
+- [ ] Commercial status (users, pilots, revenue) backed by [`evidence.md`](evidence.md) or marked `Not validated` / `Not stated`

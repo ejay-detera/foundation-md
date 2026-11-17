@@ -27,12 +27,12 @@ One name per role across docs, code, database, and UI.
 
 | Role (canonical) | Who this is | Code / DB value | Surface | Status |
 |---|---|---|---|---|
-| [ROLE_1] | [DESCRIPTION] | `[role_value]` | [SURFACE] | ✅ / 🟡 / ⬜ |
-| [ROLE_2] | [DESCRIPTION] | `[role_value]` | [SURFACE] | ✅ / 🟡 / ⬜ |
+| [ROLE_1] | [DESCRIPTION] | `[role_value]` | [SURFACE] | [STATUS: ✅ / 🟡 / ⬜ / ❓] |
+| [ROLE_2] | [DESCRIPTION] | `[role_value]` | [SURFACE] | [STATUS: ✅ / 🟡 / ⬜ / ❓] |
 
 ## 3. States and Statuses
 
-Every enum or state machine value, with its meaning. The legal transitions live in [`data-model.md`](data-model.md) §4.
+Every enum or state machine value, with its meaning. The legal transitions live in [`data-model.md`](data-model.md) §4. Implementation status marks (`✅ 🟡 ⬜ ❓ ❌`) and inline `N/A — [REASON]` live in [`grounding.md`](grounding.md) §3; keep decision readiness (`Approved`, `TBD`) separate.
 
 | Entity | State | Meaning | Terminal? | UI label |
 |---|---|---|:---:|---|

@@ -1,6 +1,6 @@
 # Module: Mobile Client
 
-**Activate when** the product ships a native or cross-platform mobile app. Record activation in [`foundation.md`](../foundation.md) §0 (Active Modules). Otherwise delete this file and its row.
+**Activate when** the product ships a native or cross-platform mobile app. Record activation in [`foundation.md`](../foundation.md) §0 (Active Modules). Otherwise mark `N/A — no mobile client` or prune the file and all incoming links together ([`index.md`](../index.md) §1).
 
 **Source of truth:** [`foundation.md`](../foundation.md) · **Grounding:** [`grounding.md`](../grounding.md)
 
@@ -10,16 +10,17 @@ Read the exact versioned docs for the framework before writing code. Framework A
 
 ## 1. Rules
 
-1. Functional components with hooks. No class components.
-2. Minimum touch target 44×44.
+1. Use idiomatic state/component composition for the chosen platform (SwiftUI, Jetpack Compose, Flutter, React Native, etc.) rather than forcing framework-specific patterns.
+2. Minimum touch target `44×44` platform units (`pt`/`dp`).
 3. Respect safe areas. Reserve the bottom inset in scrollable content.
-4. Styles use the framework's style API and tokens from `[THEME_FILE_PATH]`. No inline style objects for repeated patterns.
-5. Every status shows a label plus a shape or icon, never color alone.
-6. Secrets and tokens go in secure storage, never plain storage.
+4. Styles use the framework's native styling API and tokens from `[THEME_FILE_PATH]`. No inline style objects for repeated patterns.
+5. Every status shows a label plus a shape or icon, never color alone (`dsd.md` §4.4).
+6. Secrets and session tokens go in hardware-backed/OS secure storage (Keychain / Keystore), never plain storage.
 7. Biometric or device approval always has an explicit on-screen fallback. Never dead-end a user.
 8. Permission prompts use plain-language copy and appear at the moment of need.
-9. Handle offline, slow network, and backgrounding for every flow that calls the network.
-10. Respect reduced-motion and large-font settings.
+9. Handle offline, slow network, stale cache, and backgrounding/resume for every flow that calls the network.
+10. Respect reduced-motion, screen-reader labels, and dynamic/large-font accessibility settings.
+11. Validate and re-authorize deep links / universal links at the destination boundary; never trust URL parameters alone.
 
 ## 2. Role Surfaces
 
@@ -41,6 +42,8 @@ The guard is UX. The server or data layer enforces access ([`security.md`](../se
 | Biometric approval | [LIBRARY, fallback] | [STATUS] |
 | Screenshot / clipboard exposure | [POLICY] | [STATUS] |
 | Jailbreak / root handling | [POLICY or TBD] | [STATUS] |
+| Deep-link / universal-link validation | [POLICY + AUTH_CHECK] | [STATUS] |
+| Release signing & store key ownership | [OWNER + KEYSTORE_CUSTODY] | [STATUS] |
 
 ## 4. Build and Release
 

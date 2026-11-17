@@ -1,6 +1,8 @@
 # Module: Payments and Ledger
 
-**Activate when** the system moves value, keeps a financial ledger, or writes to an external ledger or chain. Record activation in [`foundation.md`](../foundation.md) §0 (Active Modules). If none of these apply, delete this file and its row.
+**Activate when** the system moves value, keeps a financial ledger, or writes to an external ledger or chain. Record activation in [`foundation.md`](../foundation.md) §0 (Active Modules). If none apply, mark `N/A — no value movement` or prune the file and all incoming links together ([`index.md`](../index.md) §1).
+
+**Custody model:** `[Self-custody / User-signed | PSP-tokenized / Hosted checkout | Server-custody with HSM/KMS]` — record in an [ADR](../adr/README.md). Never loosen an existing project's custody boundary without an accepted ADR.
 
 **Source of truth:** [`foundation.md`](../foundation.md) · **Grounding:** [`grounding.md`](../grounding.md)
 
@@ -8,19 +10,22 @@ These rules were moved out of the core documents. They are invariants, not sugge
 
 ---
 
-## 1. Invariants
+## 1. Universal Financial Invariants
 
-1. **Two-phase on every value-moving path.** `prepare` validates, resolves dependencies, checks idempotency, and creates an intent. `submit` accepts the signed package, calls the external service, and records the attempt. Confirmation comes later from a reconciler.
-2. **Idempotency.** A retry with the same inputs never moves value twice. Key and scope: [IDEMPOTENCY_KEY_DESIGN].
-3. **Never sign for a user server-side.** Backend returns an unsigned signing package. The user's device signs with its secure key. No user signing material on the server.
-4. **Fail closed on numerics.** Reject values outside the safe range. Never coerce, round silently, or use floating point for exact amounts.
-5. **Append-only evidence.** No UPDATE or DELETE on audit, ledger, or evidence tables. Never add a trigger or policy that allows it.
-6. **Database enforces state.** Legal state transitions, immutability, and evidence coupling live in the database, not only in app code.
-7. **Environment boundary.** [ENVIRONMENT_BOUNDARY, e.g., test network only]. Real-value mode is hard-disabled until an accepted [ADR](../adr/README.md) says otherwise.
-8. **No secret in client-bundled variables**, source, logs, or docs.
-9. **Reconcile.** Every submitted attempt is matched to external evidence. Mismatches create a recorded issue, never a silent fix.
+1. **Intent & idempotency before execution.** Validate inputs, dependencies, and idempotency keys (`[IDEMPOTENCY_KEY_DESIGN]`) before submitting to an external rail; retries with identical inputs must never move value twice.
+2. **Fail closed on numerics.** Reject out-of-range, negative, or malformed values. Never coerce, round silently, or use floating point for exact amounts.
+3. **Append-only evidence & state integrity.** No UPDATE or DELETE on audit, ledger, or evidence tables. Authoritative state transitions and immutability live in the database/backend—not client code.
+4. **Environment boundary.** [ENVIRONMENT_BOUNDARY, e.g., sandbox/testnet only]. Real-value mode is hard-disabled until an accepted [ADR](../adr/README.md) and production readiness checks pass.
+5. **No secret in client-bundled variables**, source, logs, or docs.
+6. **Reconcile.** Every submitted attempt is matched to external settlement evidence (webhook or polling). Mismatches create a recorded issue, never a silent fix.
 
-## 2. Reference Sequence
+### Conditional: User-Signed / Self-Custody Invariants (if custody model = User-signed)
+- **Two-phase `prepare` / `submit`:** `prepare` creates an intent and returns an unsigned signing package; `submit` accepts the user-signed payload.
+- **No server-side user signing:** The user's device signs with its secure key; no user signing material resides on the server.
+
+## 2. Reference Sequence (Conditional: Two-Phase `prepare` / `submit`)
+
+Adapt to PSP-tokenized/webhook flow if not using client-device signing.
 
 ```mermaid
 sequenceDiagram
@@ -88,7 +93,7 @@ stateDiagram-v2
 
 ## Self-Check
 
-- [ ] Every value-moving function has prepare and submit
-- [ ] No server-side signing path exists
-- [ ] No UPDATE or DELETE path exists on evidence tables
-- [ ] Real-value mode is disabled and the ADR status is recorded
+- [ ] Every value-moving path has explicit intent + idempotency + negative/retry property tests
+- [ ] Custody model matches ADR (if user-signed, no server-side user signing path exists)
+- [ ] No UPDATE or DELETE path exists on evidence/ledger tables
+- [ ] Real-value mode boundary and ADR status recorded

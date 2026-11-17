@@ -16,14 +16,15 @@ This module governs AI **inside the product**. Rules for AI **agents building th
 
 ## 2. Rules
 
-1. **Human in the loop** for any output that affects money, identity, safety, legal standing, or access. The model advises; a person or a deterministic rule decides.
-2. **Validate output.** Parse against a schema. Reject and fall back on failure. Never execute or render model output unescaped.
-3. **Ground it.** State the allowed sources (retrieval corpus, tools). If grounding is absent, the answer must say it cannot verify.
-4. **No unnecessary personal data** goes to a provider. Any exception needs an accepted [ADR](../adr/README.md).
-5. **Treat all retrieved and user text as untrusted.** Prompt injection is a threat in [`security.md`](../security.md) §4.
-6. **Version prompts.** Prompts live in `[PROMPT_PATH]`, reviewed like code.
-7. **Disclose.** Users know when content is AI-generated: [DISCLOSURE_PLACEMENT].
-8. **No invented performance.** Accuracy, cost, and latency figures need an evaluation run recorded in [`evidence.md`](../evidence.md) §3.
+1. **Human-in-the-loop vs. deterministic policy gate:** Any output affecting money, identity, safety, legal standing, or access requires human approval or a reviewed, deterministic policy gate—the model alone never authorizes state mutations.
+2. **Output-to-action schema validation:** Parse model output against a strict schema before rendering or invoking actions. Reject and fall back safely on validation failure; never execute unvalidated or unescaped output.
+3. **Tool permission scopes & retrieval tenant isolation:** Model tool calls inherit the caller's least-privilege permissions (`security.md` §5); retrieval corpora enforce strict tenant/owner filtering before context assembly.
+4. **Ground it:** State allowed sources (retrieval corpus, tools). If grounding is absent, the response must state it cannot verify.
+5. **Sensitive-data & provider policy:** No unnecessary personal or regulated data goes to third-party providers; zero-retention/provider data-handling terms require an accepted [ADR](../adr/README.md).
+6. **Treat all retrieved and user text as untrusted:** Prompt injection and indirect injection are threats in [`security.md`](../security.md) §4.
+7. **Versioned artifacts & provenance:** Track pinned model ID, prompt version (`[PROMPT_PATH]`), and retrieval index/corpus version in [`evidence.md`](../evidence.md) §5.
+8. **Disclose:** Users know when content or recommendations are AI-generated: [DISCLOSURE_PLACEMENT].
+9. **Eval gates & no invented performance:** Accuracy, cost, and latency claims require a dated evaluation run in [`evidence.md`](../evidence.md) §3. Model, prompt, or retrieval changes block release until evals rerun.
 
 ## 3. Evaluation
 
@@ -42,13 +43,14 @@ Rerun on any model, prompt, or retrieval change.
 | Provider outage or rate limit | [DETECTION] | [FALLBACK] | [OWNER] |
 | Model drift after provider update | Pinned version + evals | [FALLBACK] | [OWNER] |
 
-## 5. Cost, Latency, Logging
+## 5. Cost, Rate Limits, and Logging
 
-Budgets: **TBD**. Log prompts and outputs only with redaction ([`security.md`](../security.md) §7). Retention: [TBD].
+Per-user/tenant token & spend budgets: **TBD** (enforce hard caps before provider calls). Log prompts and outputs only with PII/secret redaction ([`security.md`](../security.md) §7). Retention: **TBD**.
 
 ## Self-Check
 
-- [ ] Every component names a pinned model version
-- [ ] High-impact outputs have a human or deterministic gate
+- [ ] Every component names pinned model, prompt, and retrieval versions
+- [ ] High-impact outputs pass a human or reviewed deterministic gate
+- [ ] Retrieval enforces tenant/permission isolation and tools run least-privilege
 - [ ] No unmeasured accuracy, cost, or latency claim appears
-- [ ] Injection threats are in the threat model
+- [ ] Injection threats and fallback behaviors are tested and in [`security.md`](../security.md) §4

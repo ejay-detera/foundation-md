@@ -62,21 +62,21 @@ If one client hosts several role surfaces behind a redirect guard, list them her
 
 ## 2. Technology Stack
 
-Versions are the declared ranges in `package.json`.
+Distinguish **declared compatibility ranges** in manifests (`package.json`, `Cargo.toml`, `pyproject.toml`, etc.) from **resolved lockfile pins** in [`evidence.md`](evidence.md) §5. Keep target architecture separate from verified current architecture (`✅ 🟡 ⬜ ❓`).
 
-| Layer | Technology | Version | Rationale / trade-off |
-|---|---|---|---|
-| Client runtime | [CLIENT_RUNTIME] | [VERSION] | [RATIONALE] |
-| | [FRAMEWORK] | [VERSION] | [RATIONALE] |
-| Routing | [ROUTER] | [VERSION] | [RATIONALE] |
-| Language | [LANGUAGE] | [VERSION] | [RATIONALE] |
-| [EXTERNAL_SERVICE_LAYER] | [EXTERNAL_SDK] | [VERSION] | [RATIONALE] |
-| [CONTRACT_LAYER] | [CONTRACT_TECH] | [VERSION] | [RATIONALE] |
-| Backend | [BACKEND_TECH] | — | [RATIONALE] |
-| Database + auth | [DATABASE_TECH] | [VERSION] | [RATIONALE] |
-| Device security | [SECURITY_PACKAGES] | — | [RATIONALE] |
-| UI / motion | [UI_PACKAGES] (JS/TS web option: `lenis`, `gsap`, `motion`, `@formkit` per [`dsd.md`](dsd.md) §4.3, §6) | — | [RATIONALE] |
-| Tests | [TEST_TOOLS] | — | [RATIONALE] |
+| Layer | Technology | Declared range / status | Resolved pin | Rationale / trade-off (and alternatives considered) |
+|---|---|---|---|---|
+| Client runtime | [CLIENT_RUNTIME] | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
+| | [FRAMEWORK] | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
+| Routing | [ROUTER] | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
+| Language | [LANGUAGE] | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
+| [EXTERNAL_SERVICE_LAYER] | [EXTERNAL_SDK] | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
+| [CONTRACT_LAYER] | [CONTRACT_TECH] | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
+| Backend | [BACKEND_TECH] | [RANGE / STATUS] | — | [RATIONALE] |
+| Database + auth | [DATABASE_TECH] | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
+| Device security | [SECURITY_PACKAGES] | [RANGE / STATUS] | — | [RATIONALE] |
+| UI / motion | [UI_PACKAGES] (JS/TS *Persuade/Experience* preset: `lenis`, `gsap`, `motion`, `@formkit` per [`dsd.md`](dsd.md) §4.3, §6; *Operate/Read*: native scroll/forms) | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
+| Tests | [TEST_TOOLS] | [RANGE / STATUS] | [`evidence.md`](evidence.md) §5 | [RATIONALE] |
 
 ---
 
@@ -235,9 +235,9 @@ Decisions that shaped this architecture are recorded as [ADRs](adr/README.md). F
 
 ## Self-Check
 
-- [ ] Pattern, tiers, and the load-bearing decision are stated with evidence
-- [ ] Stack versions come from `package.json` with trade-offs
-- [ ] Communication diagrams reflect the real prepare/submit protocol
+- [ ] Pattern, tiers, and load-bearing decisions are stated with evidence (target vs. verified current distinguished)
+- [ ] Declared ranges listed here; resolved lockfile pins verified in [`evidence.md`](evidence.md) §5
+- [ ] Communication diagrams reflect the actual protocol (or [`modules/payments-ledger.md`](modules/payments-ledger.md) §2 if active)
 - [ ] SLOs marked TBD rather than invented
 - [ ] Constraints and debt listed explicitly
 - [ ] SLOs pending an environment to measure
