@@ -196,7 +196,7 @@ A hosted **[ENVIRONMENT_TYPE: demo / staging]** environment [exists / does not e
 
 ## 14. Git Rules
 
-Inspect freely read-only (`git status`, `git log`, `git diff`). Never commit, amend, or push without explicit permission.
+Inspect freely read-only (`git status`, `git log`, `git diff`). Never commit, amend, or push without explicit permission. See [`git-workflow.md`](git-workflow.md) for automated branch/PR-to-`[STAGING_BRANCH]` flow and the human-gated `[MAIN_BRANCH]` promotion step.
 
 ---
 

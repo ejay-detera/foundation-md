@@ -30,7 +30,7 @@ Never call a non-production environment "live" or "in production". Non-productio
 
 | Item | Value |
 |---|---|
-| Pipeline | [CI/CD tool and config path / Manual / TBD] |
+| Pipeline | [CI/CD tool and config path / Manual / TBD] (release gate: [`git-workflow.md`](git-workflow.md)) |
 | Approval | [WHO] |
 | Pre-deploy | `[RELEASE_CHECK_COMMAND]`; [`test-plan.md`](test-plan.md) §5 |
 | Migration order | [BEFORE or AFTER code] |
