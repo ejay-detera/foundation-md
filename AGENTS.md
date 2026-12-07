@@ -17,6 +17,7 @@
 | **Security / Auth / Secrets** | + `docs/security.md`, `docs/ops.md` (§6–§7), `docs/api.md` |
 | **Sprint / Planning / QA** | + `docs/prd.md`, `docs/sprint.md`, `docs/test-plan.md`, `docs/flow.md` |
 | **Decisions / Architecture** | + `docs/sad.md`, `docs/adr/README.md` |
+| **Git / CI / Release** | + `docs/git-workflow.md`, `docs/build.md` (§14), `docs/ops.md` (§2) |
 
 `docs/index.md` maps the whole suite and defines single-owner fact boundaries. Keep inactive-module references valid (`docs/foundation.md` §0).
 
@@ -111,6 +112,7 @@ Rules:
 ## 8. Git & Development Workflow (Tiered Plan-First Gate)
 
 - Inspect freely in read-only mode (`git status`, `git log`, `git diff`).
+- **Branch & release flow:** Follow `docs/git-workflow.md` (work branches → `[STAGING_BRANCH]` via PR/CI; explicit human gate before promoting `[STAGING_BRANCH]` → `[MAIN_BRANCH]`).
 - **Tiered authorization by blast radius:**
   - **Tier 1 (Execute directly):** Read-only inspection, single-file doc/copy edits explicitly requested by the user, and running existing non-destructive checks/tests.
   - **Tier 2 (Plan once per story/task, confirm, then execute):** Multi-file feature/refactor implementation, schema or API contract edits, new dependencies, or architectural changes. State: (1) files created/modified, (2) specific changes, (3) gotchas/shared impacts—then execute the approved scope without re-asking at each step.

@@ -22,7 +22,7 @@ foundation-md/
     ├── sad.md  sdd.md  dsd.md                       architecture and design
     ├── flow.md  build.md  sprint.md                 status, setup, backlog
     ├── data-model.md  api.md  security.md           engineering reference
-    ├── test-plan.md  ops.md
+    ├── test-plan.md  ops.md  git-workflow.md        validation, ops, branching & CI
     ├── grounding.md  evidence.md  glossary.md       anti-hallucination and terms
     ├── adr/               decision records (README + template)
     └── modules/           optional: payments-ledger, mobile-client, ai-component

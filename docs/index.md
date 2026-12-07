@@ -48,6 +48,7 @@ Read in this order.
 | Security | [security.md](security.md) | Assets, trust boundaries, threat model, permission matrix, review status |
 | Test plan | [test-plan.md](test-plan.md) | Test levels, requirement-to-test traceability, quality gates |
 | Ops | [ops.md](ops.md) | Environments, deploy, rollback, monitoring, recovery, incidents |
+| Git workflow | [git-workflow.md](git-workflow.md) | Branching, commit/PR automation, `[STAGING_BRANCH]` gate, CI, `[MAIN_BRANCH]` promotion |
 
 ### 2.3 Grounding and decisions
 
@@ -103,6 +104,7 @@ Write each fact once, in its owner. Everywhere else, link. Duplicates drift.
 | Code economy and implementation patterns | [`AGENTS.md`](../AGENTS.md) (§4, §6) & [`build.md`](build.md) §9 | DSD §4.1 defers |
 | Design rules, surface modes, anti-slop craft | [`dsd.md`](dsd.md) | Token source owns implemented values |
 | Validation strategy, test results, traceability | [`test-plan.md`](test-plan.md) | `build.md` holds commands; `ops.md` holds ops exercises |
+| Git branching, CI, and release gate | [`git-workflow.md`](git-workflow.md) | `build.md` §14 and `ops.md` §2 link |
 
 ---
 
