@@ -1,51 +1,31 @@
-# ADR-NNNN: [DECISION_TITLE]
+---
+id: ADR-0000
+status: proposed # proposed | accepted | rejected | deprecated | superseded
+date: 2026-01-01
+deciders: [OWNER_NAME]
+scope: [src/, docs/] # directory paths or subsystem tags this decision governs
+supersedes: null
+---
 
-| Field | Value |
-|---|---|
-| Status | Proposed / Accepted / Rejected / Superseded by ADR-[NNNN] |
-| Date | [DATE] |
-| Deciders | [NAMES] |
-| Answers | `foundation.md` §14 Q[N] / [OTHER_TRIGGER] |
-| Supersedes | — |
-| Affects | [DOCS_AND_SECTIONS] |
-| Affected boundaries (if any) | [Security / API / Data model / N/A] |
-| Rollout / compatibility (if any) | [Migration / deprecation note / N/A] |
+# ADR-0000: [Short decision title]
 
-## Context
+## Context & Problem Statement
 
-[What forces this decision? What is known, with citations to `evidence.md` rows? What is unknown? Write `Not stated` where the source is silent.]
-
-## Decision drivers
-
-- [DRIVER_1]
-- [DRIVER_2]
-
-## Options considered
-
-| Option | Pros | Cons | Evidence |
-|---|---|---|---|
-| A. [OPTION] | [PROS] | [CONS] | [S-NN / C-NN] |
-| B. [OPTION] | [PROS] | [CONS] | [S-NN / C-NN] |
-| C. Do nothing | [PROS] | [CONS] | — |
+[2–4 sentences: what forces this decision, key constraints, and what is unknown. Mark unknowns as `TBD`.]
 
 ## Decision
 
-We will [DECISION]. [One paragraph of reasoning.]
+[Chosen option and concise rationale. State the concrete boundary or invariant this establishes.]
 
-## Consequences
+## Options Considered & Rejected
 
-- **Positive:** [CONSEQUENCE]
-- **Negative / accepted trade-off:** [CONSEQUENCE]
-- **Follow-up work:** [STORY_IDS_OR_TBD]
+- **[Option A — chosen]:** [Key pro / trade-off accepted].
+- **[Option B — rejected]:** [Why rejected — prevents agents from re-proposing it].
+- **[Option C — do nothing]:** [Why rejected or deferred].
 
-## Assumptions
+## Consequences & Verification
 
-- A-[NN]: [ASSUMPTION] — validate by [DATE_OR_EVENT]
-
-## Rejected options — do not re-propose without new evidence
-
-- [OPTION] — rejected because [REASON].
-
-## Verification and Revisit Trigger
-
-How we will know this decision is working, or what event/measurement triggers a revisit: [TRIGGER_OR_METRIC — mark `TBD` if undefined]. Omit fields above marked `if any` when irrelevant to small decisions.
+- **Positive:** [Expected benefit]
+- **Accepted trade-off:** [Cost or limit we accept]
+- **Mechanical check (Trust Pyramid):** [Lint rule / type boundary / CI check / test that enforces this, or `none — judgment call`]
+- **Revisit trigger:** [Metric or event that justifies superseding this ADR]
