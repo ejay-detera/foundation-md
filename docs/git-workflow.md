@@ -1,80 +1,113 @@
-# Git Workflow & Release Automation: [PROJECT_NAME]
+# Git Workflow & CI/CD: [PROJECT_NAME]
 
-**Project:** [PROJECT_NAME] — [PROJECT_TAGLINE]
-**Date:** [DATE]
-**Version:** 1.0
-**Owner:** [TEAM_NAME]
-**Status:** Active
-**Source of truth:** [`foundation.md`](foundation.md)
-**Related:** [Build](build.md) · [Ops](ops.md) · [Test plan](test-plan.md) · [Grounding](grounding.md)
+**Updated:** [DATE] · **Integration branch:** `staging` · **Release branch:** `main` · **Source of truth:** [`foundation.md`](foundation.md)
 
----
-
-> **Purpose.** Standardizes feature/bug/issue/chore branching, automated PR integration into `[STAGING_BRANCH]`, CI verification, and the mandatory human gate before promoting to `[MAIN_BRANCH]`. Write `N/A — [REASON]` if the repository uses a different release model.
-
----
+```mermaid
+flowchart LR
+  S0["origin/staging"] -->|"1. Fresh branch per feature"| FB["feat/slug or fix/slug"]
+  FB -->|"2. Checks + commit + push"| PR1["PR -> staging"]
+  PR1 -->|"3. CI green + squash merge"| S1["staging (preview/QA)"]
+  S1 -->|"4. HARD STOP: Ask human first"| G{"Explicit approval?"}
+  G -->|"No / wait"| S1
+  G -->|"Yes"| PR2["PR staging -> main (merge commit)"]
+  PR2 -->|"5. CI green + human merge"| M["main (production)"]
+```
 
 ## 1. Branch Topology
 
-| Branch | Role | Deployment Target | Merge Rule |
+| Branch | Purpose | Deployment | Merge rule |
 |---|---|---|---|
-| `feat/*`, `fix/*`, `issue/*`, `chore/*` | Short-lived work branches cut from `origin/[STAGING_BRANCH]` | None | [MERGE_STRATEGY: squash / merge] into `[STAGING_BRANCH]` via PR; delete branch on merge |
-| `[STAGING_BRANCH]` (e.g., `staging`) | Integration and verification branch | [STAGING_PREVIEW_TARGET] via `[HOSTING_PROVIDER]` | Receives verified PRs from work branches after `[CI_CHECK_NAME]` passes |
-| `[MAIN_BRANCH]` (e.g., `main`) | Protected release branch | [PRODUCTION_TARGET] via `[HOSTING_PROVIDER]` | Protected (`[CI_CHECK_NAME]` + PR required; no direct push, force push, or delete) |
+| `feat/*`, `fix/*`, `chore/*`, `docs/*` | One short-lived branch per feature/fix, cut from `origin/staging` | None | Squash-merge into `staging` via PR; delete branch on merge |
+| `staging` | Integration & QA preview | Preview / non-prod host | PR + CI required; no direct commits |
+| `main` | Protected production release | Production host | PR + CI + **explicit human approval**; merge commit (never squash) |
+| `hotfix/*` | Urgent prod fix cut from `origin/main` | None | PR to `main` (ask first), then backport PR `main` → `staging` |
 
----
+## 2. Feature Workflow (One Branch Per Feature → PR to `staging`)
 
-## 2. Automated Commit & PR-to-Staging Flow (`[SHIP_COMMAND]`)
-
-Every feature (`feat`), bug fix (`fix`/`bug`), tracked issue (`issue`), or maintenance task (`chore`) uses `[SHIP_COMMAND]` (or manual equivalent) to target `[STAGING_BRANCH]`:
-
-```bash
-[SHIP_COMMAND] feat "short description"
-[SHIP_COMMAND] fix "short description"
-[SHIP_COMMAND] issue [ISSUE_NUMBER] "short description"
-[SHIP_COMMAND] chore "short description"
-```
-
-### Required automation guardrails
-
-1. **Secret & artifact guard:** Reject `.env*` (except safe templates like `.env.example`), private keys (`*.pem`), unredacted dumps/backups, and local CLI temp state before staging files.
-2. **Branch isolation:** Cut `<type>/<slug>` from `origin/[STAGING_BRANCH]` (or reuse the active non-protected work branch). Never commit directly to `[STAGING_BRANCH]` or `[MAIN_BRANCH]`.
-3. **Local pre-commit gates:** Run `[LINT_COMMAND]`, `[TYPE_CHECK_COMMAND]`, and `[UNIT_TEST_COMMAND]` before committing; abort on any failure.
-4. **Commit & PR:** Commit with Conventional Commits (`feat:`, `fix:`, `chore:`; add `Closes #[ISSUE_NUMBER]` for issues), push to `origin`, and open a PR targeting `[STAGING_BRANCH]`.
-5. **Wait & merge to staging:** Wait for `[CI_CHECK_NAME]`, merge into `[STAGING_BRANCH]` using `[MERGE_STRATEGY]` (`--squash --delete-branch` recommended), and sync local `[STAGING_BRANCH]`.
-6. **Hard stop:** Never promote or merge into `[MAIN_BRANCH]` automatically.
-
----
-
-## 3. Human-Gated Promotion to `[MAIN_BRANCH]` (`[PROMOTE_COMMAND]`)
-
-Only the project owner/maintainer initiates promotion from `[STAGING_BRANCH]` to `[MAIN_BRANCH]` after verifying CI and staging preview behavior:
+### Step 1 — Cut a fresh branch from `origin/staging`
 
 ```bash
-[PROMOTE_COMMAND]
+git fetch origin
+git checkout -b feat/<slug> origin/staging
 ```
 
-1. Inspect commits in `origin/[MAIN_BRANCH]..origin/[STAGING_BRANCH]`.
-2. Require explicit human confirmation before opening the promotion PR (`[STAGING_BRANCH]` → `[MAIN_BRANCH]`).
-3. Do **not** auto-merge the promotion PR; review `[CI_CHECK_NAME]` and staging preview checks first, then merge manually.
+### Step 2 — Local checks & secret guard (before committing)
 
----
+```bash
+git status --short
+git diff --cached --name-only
+```
 
-## 4. CI/CD & Branch Protection Baseline
+- Reject `.env*` (except `.env.example`), `*.pem`, keys, unredacted dumps, and local CLI temp state.
+- Run project lint, typecheck, tests, and `node scripts/check-docs.mjs --mode=project`. Abort on any failure.
 
-- **CI workflow:** `[CI_WORKFLOW_PATH]` runs `[CI_CHECK_NAME]` (`[LINT_COMMAND]`, `[TYPE_CHECK_COMMAND]`, `[UNIT_TEST_COMMAND]`, `[RELEASE_CHECK_COMMAND]`) on `pull_request` and `push` to `[STAGING_BRANCH]` and `[MAIN_BRANCH]`.
-- **Hosting integration:** `[HOSTING_PROVIDER]` deploys `[STAGING_BRANCH]` (preview) and `[MAIN_BRANCH]` (production), or runs via `[CD_WORKFLOW_PATH]` if CLI-managed.
-- **Branch protection on `[MAIN_BRANCH]`:**
-  - Require pull request before merging (`required_approving_review_count`: `0` for solo owners, `>= 1` for teams).
-  - Require status check `[CI_CHECK_NAME]` (`strict: true`).
-  - Enable `enforce_admins: true` and block force pushes and branch deletions.
+### Step 3 — Commit, push, and open PR to `staging`
 
----
+```bash
+git push -u origin feat/<slug>
+gh pr create --base staging --head feat/<slug> --title "feat: <short summary>" --body "<what changed, tests run + exit codes, risks>"
+gh pr checks --watch
+```
 
-## Self-Check
+Use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`). Include `Closes #<issue>` when closing an issue.
 
-- [ ] `[STAGING_BRANCH]` is cut from `[MAIN_BRANCH]` and tracked on `origin`
-- [ ] Automation refuses secrets/backups and never targets `[MAIN_BRANCH]` in normal mode
-- [ ] `[CI_WORKFLOW_PATH]` passes on PRs and pushes to `[STAGING_BRANCH]` and `[MAIN_BRANCH]`
-- [ ] `[MAIN_BRANCH]` branch protection blocks direct pushes and requires `[CI_CHECK_NAME]`
-- [ ] Promotion to `[MAIN_BRANCH]` requires explicit human confirmation
+### Step 4 — Auto-merge to `staging` (only when safe)
+
+```bash
+gh pr merge --squash --delete-branch
+```
+
+Auto-squash-merge to `staging` is allowed **only when**:
+1. Required CI checks **exist** on the repo and **pass** (no `--admin` bypass, never if CI is missing/skipped).
+2. The PR does **not** touch auth, authorization, secrets, payment/custody boundaries, or destructive DB migrations. If it does, stop with the PR open for human review.
+
+## 3. Promotion: `staging` → `main` (ALWAYS ASK FIRST)
+
+Agents must **never** create a PR to `main`, push to `main`, or merge `staging` → `main` without explicit user approval in the current session.
+
+Before asking, show the user:
+
+```bash
+git fetch origin
+git log --oneline origin/main..origin/staging
+git diff --stat origin/main..origin/staging
+gh run list --branch staging --limit 5
+```
+
+Include any DB migrations, breaking changes, or new env vars. **Only after explicit human approval:**
+
+```bash
+gh pr create --base main --head staging --title "release: promote staging to main" --body "<release summary + staging verification>"
+gh pr checks --watch
+```
+
+Wait for final human confirmation before merging with a **merge commit** (not squash — squashing `staging` into `main` causes permanent branch divergence and repeat merge conflicts):
+
+```bash
+gh pr merge --merge
+```
+
+## 4. Day-1 Repo Bootstrap (CI + Branch Protection)
+
+Run once per new repository copied from `foundation-md`:
+
+1. **Add starter CI:** copy `extras/ci-template.yml` to `.github/workflows/ci.yml`, fill in install/lint/typecheck/test commands, and verify with `actionlint`.
+2. **Create `staging`:**
+   ```bash
+   git branch staging main
+   git push -u origin staging
+   ```
+3. **Protect `main` (and optionally `staging`)** — adjust check name (`ci`) to match your workflow job name:
+   ```bash
+   gh api --method PUT repos/<OWNER>/<REPO>/branches/main/protection -H "Accept: application/vnd.github+json" --input - <<'EOF'
+   {
+     "required_status_checks": { "strict": true, "contexts": ["ci"] },
+     "enforce_admins": true,
+     "required_pull_request_reviews": { "required_approving_review_count": 0 },
+     "restrictions": null,
+     "allow_force_pushes": false,
+     "allow_deletions": false
+   }
+   EOF
+   ```
+   *(Teams: set `required_approving_review_count` to `1` or higher. Hosting CD: connect `staging` to preview deployments and `main` to production in your host dashboard.)*

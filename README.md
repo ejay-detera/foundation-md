@@ -1,132 +1,84 @@
-# foundation-md
+# foundation-md (v2)
 
-A reusable documentation suite for software projects, built so humans and AI agents work from **evidence, not guesses**. Copy it into a new repository and fill in the `[PLACEHOLDER]` tokens.
+A lean, ADR-first documentation starter for software projects built with AI coding agents. Designed around **high autonomy inside hard boundaries**: minimal context bloat, mechanical enforcement over prose manuals, explicit error handling on every new feature, and a safe `staging` → `main` release gate.
+
+---
+
+## Why v2?
+
+v1 shipped 19 mandatory docs (~4,300 lines) with heavy duplication and rule overload. Research and production engineering practice (Lauren Tan's *Inverse Trust Pyramid*, Mitchell Hashimoto's *Harness Engineering*, OpenAI/Anthropic/Augment studies, and real `AGENTS.md` files from Claude Code, OpenCode, Bun, Zed, and Supabase) consistently show the same pattern:
+
+- **Keep `AGENTS.md` short (~90–100 lines)** as the sole root map and pair every "Don't" with a "Do".
+- **Move decisions into scoped ADRs (`docs/adr/`)** so agents load only the *why* and rejected options for the files they touch.
+- **Ban routine AI comments & unsolicited `.md` files** — future agents copy commented workarounds and treat stray prose as permanent rules.
+- **Climb the Trust Pyramid** — enforce mistakes via types, directory boundaries, lint rules, and tests before adding prose.
+- **Hard floor, open ceiling** — enforce security, error handling, anti-slop UI craft, and CI gates strictly; grant creative freedom everywhere above them.
 
 ---
 
 ## Layout
 
-```
+```text
 foundation-md/
-├── README.md              this file (do not copy)
-├── CUSTOMIZING.md         intake, brownfield guide, placeholders, handoff (do not copy)
-├── AGENTS.md              copy to the project root
-├── scripts/
-│   └── check-docs.mjs     optional zero-dep read-only validator (template & project modes)
-├── tests/
-│   └── template-cases.md  synthetic cases & adversarial agent checks (do not copy)
-└── docs/                  copy to <project>/docs/
-    ├── index.md           map, fact-ownership matrix, conventions
-    ├── foundation.md      source of truth; lifecycle stage; active modules
-    ├── brd.md  bpd.md  prd.md                       business and product
-    ├── sad.md  sdd.md  dsd.md                       architecture and design
-    ├── flow.md  build.md  sprint.md                 status, setup, backlog
-    ├── data-model.md  api.md  security.md           engineering reference
-    ├── test-plan.md  ops.md  git-workflow.md        validation, ops, branching & CI
-    ├── grounding.md  evidence.md  glossary.md       anti-hallucination and terms
-    ├── adr/               decision records (README + template)
-    └── modules/           optional: payments-ledger, mobile-client, ai-component
+├── AGENTS.md                     sole root agent map (~90 lines; hard cap 150)
+├── README.md                     this file (do not copy)
+├── CUSTOMIZING.md                intake, brownfield, Day-1 CI/staging setup (do not copy)
+├── .github/workflows/ci.yml      runs check-docs.mjs on PRs to staging & main
+├── scripts/check-docs.mjs        zero-dep validator (links, fences, tokens, budget, ADR sync, --check-drift)
+├── tests/template-cases.md       synthetic validation cases (do not copy)
+├── docs/                         copy this whole folder into <project>/docs/
+│   ├── foundation.md             purpose, lifecycle stage, active extras, non-goals, open questions
+│   ├── prd.md                    features, user stories, error paths, runtime verification map
+│   ├── adr/                      MADR 4.0 minimal + YAML scope frontmatter
+│   │   ├── README.md             ADR vs lint/test/PR table + path-scoped index
+│   │   └── ADR-0000-template.md
+│   ├── architecture.md           trust boundaries, layer rules, code/schema pointers
+│   ├── runbook.md                setup, observable dev logs, env var names, deploy/rollback, shortcuts
+│   ├── security.md               trust boundaries, authz matrix, secrets, supply chain, review status
+│   └── git-workflow.md           feature branch -> PR to staging -> CI auto-squash -> ASK FIRST main
+└── extras/                       opt-in only — copy single files when a project needs them
+    ├── ci-template.yml           starter GitHub Actions CI workflow
+    ├── dsd.md                    UI design system & full anti-slop craft bans (paired Do/Don't)
+    ├── spec-template.md          lightweight per-feature execution spec
+    ├── business-brief.md         merged BRD + BPD for commercial/client/competition repos
+    └── modules/                  payments-ledger, mobile-client, ai-component
 ```
-
-## Core vs optional
-
-- **Core** (always): everything except `modules/`.
-- **Modules** (opt-in): domain-specific rules and sections. Activate in `foundation.md` §0; delete the files you do not use. Core files stay generic; a module tells you which core sections to extend.
-
-## Template Mode vs. Project Mode
-
-- **Template mode (this repo):** Placeholders (`[UPPER_SNAKE_CASE]`) and labeled examples are expected and assert no project status.
-- **Project mode (your repo):** See [`CUSTOMIZING.md`](CUSTOMIZING.md) for the full intake, brownfield reverse-engineering workflow, placeholder contract, lifecycle gates, and handoff checklist.
-
-## How to use
-
-### 1. Copy
-
-```bash
-cp -r foundation-md/docs/ my-project/docs/
-cp foundation-md/AGENTS.md my-project/AGENTS.md
-```
-
-PowerShell:
-
-```powershell
-Copy-Item foundation-md\docs my-project\docs -Recurse
-Copy-Item foundation-md\AGENTS.md my-project\AGENTS.md
-```
-
-### 2. Find placeholders and verify structure
-
-```bash
-grep -rhoE "\[[A-Z][A-Z0-9_ /:-]+\]" docs AGENTS.md | sort -u
-node scripts/check-docs.mjs --mode=project
-```
-
-```powershell
-Select-String -Path docs\*.md,docs\*\*.md,AGENTS.md -Pattern '\[[A-Z][A-Z0-9_ /:-]+\]' -AllMatches |
-  ForEach-Object { $_.Matches.Value } | Sort-Object -Unique
-node scripts/check-docs.mjs --mode=project
-```
-
-### 3. Fill in this order (details in [`CUSTOMIZING.md`](CUSTOMIZING.md) §4–§5)
-
-1. `foundation.md`: lifecycle stage, source basis, active modules, identity, non-goals, open decisions.
-2. `evidence.md` and `glossary.md`: sources, assumptions, lockfile pins, canonical terms/roles/states.
-3. `brd.md` → `prd.md` → `bpd.md`.
-4. `sad.md` → `sdd.md` → `data-model.md` → `api.md` → `security.md`.
-5. `dsd.md`, `test-plan.md`, `build.md`, `ops.md`.
-6. `flow.md`, `sprint.md`.
-7. `AGENTS.md` and `docs/index.md`.
-8. Record each answered `foundation.md` §14 question as an ADR in `docs/adr/`.
-
-### 4. Mark or prune what does not apply
-
-Write `N/A — [reason]` in core sections that do not apply. For inactive modules (`docs/modules/`), either mark them inactive or delete them **along with all incoming links** in the same change (`CUSTOMIZING.md` §7). Never leave an unfilled required placeholder in a section you keep.
-
-### 5. Verify links and template integrity
-
-Run `node scripts/check-docs.mjs --mode=template` on this repository, or `--mode=project` on a customized copy, to verify relative links, balanced code fences, status rules, and placeholders.
-
-### 6. Adopting later template revisions
-
-Compare diffs against upstream `docs/` files by section heading and ID family (`BR-NN`, `US-NN`, `ADR-NNNN`, `S-/C-/A-NN`); never overwrite project-specific decisions or evidence registers with blank templates.
 
 ---
 
-## Placeholder conventions
+## Quick Start
 
-| Pattern | Meaning |
-|---|---|
-| `[PROJECT_NAME]`, `[PROJECT_TAGLINE]`, `[TEAM_NAME]`, `[DATE]` | Project identity |
-| `[ROLE_1]`, `[FEATURE_N]`, `[SECRET_1]` | Numbered items; add or remove rows |
-| `[A / B / C]` | Choose one |
-| `TBD`, `Not stated`, `Not validated` | Leave as written when true |
+1. **Copy the core only** (never copy `extras/` wholesale):
+   ```bash
+   cp -r foundation-md/docs my-project/docs
+   cp foundation-md/AGENTS.md my-project/AGENTS.md
+   mkdir -p my-project/scripts my-project/.github/workflows
+   cp foundation-md/scripts/check-docs.mjs my-project/scripts/check-docs.mjs
+   cp foundation-md/extras/ci-template.yml my-project/.github/workflows/ci.yml
+   ```
+   PowerShell:
+   ```powershell
+   Copy-Item foundation-md\docs my-project\docs -Recurse
+   Copy-Item foundation-md\AGENTS.md my-project\AGENTS.md
+   New-Item -ItemType Directory -Force my-project\scripts, my-project\.github\workflows | Out-Null
+   Copy-Item foundation-md\scripts\check-docs.mjs my-project\scripts\check-docs.mjs
+   Copy-Item foundation-md\extras\ci-template.yml my-project\.github\workflows\ci.yml
+   ```
+2. **Copy only needed `extras/`** (e.g., `extras/dsd.md` → `my-project/docs/dsd.md` for UI apps, `extras/business-brief.md` for commercial projects, or `extras/modules/*.md`).
+3. **Fill `[PLACEHOLDER]` tokens** following [`CUSTOMIZING.md`](CUSTOMIZING.md), then run:
+   ```bash
+   node scripts/check-docs.mjs --mode=project
+   ```
+4. **Bootstrap `staging` + branch protection** using [`docs/git-workflow.md`](docs/git-workflow.md) §4.
 
-**Never invent a value for a placeholder whose real answer is undecided.** Write `TBD`. The templates exist to separate what is known from what is not.
+> **Multi-agent compatibility:** `AGENTS.md` works natively across Codex, Claude Code, Cursor, Windsurf, Copilot, Zed, OpenCode, and Gemini CLI. If a legacy tool requires `CLAUDE.md`, create one containing only `@AGENTS.md`. For large monorepos, keep root `AGENTS.md` lean and add nested `<package>/AGENTS.md` files.
 
 ---
 
-## Principles
+## Migrating from v1
 
-1. **One source of truth.** `foundation.md` is canonical; conflicts resolve there, then propagate.
-2. **Every fact has one owner.** `docs/index.md` §3 names it. Other documents link, never copy.
-3. **Evidence hierarchy.** Live checks and code beat docs; docs beat memory. See `docs/grounding.md`.
-4. **One status vocabulary** (✅ 🟡 ⬜ ❌), defined once. A ✅ names a test or command.
-5. **No invented numbers.** Every figure is in the claims ledger with a source and date, or marked `Not validated` / `TBD`.
-6. **Named organizations are prospective targets** until a signed agreement exists.
-7. **Compliance and security are controls plus outstanding reviews,** never attestations.
-8. **Decisions are recorded.** Open questions in `foundation.md` §14 resolve to ADRs; rejected options are kept.
-9. **Requirements trace to tests.** BR → US → story → test, in `docs/test-plan.md` §3.
-10. **Domain rules are opt-in modules,** not baked into the core.
-
-## Lifecycle stages
-
-| Stage | What the docs describe |
-|---|---|
-| Concept | Intent only. SAD, SDD, Flow, Build are mostly `TBD` or ⬜ |
-| Build | As-built status begins. Flow and Build must match the code |
-| Pilot | Add measured baselines to `evidence.md`; fill `ops.md` and `security.md` reviews |
-| Production | `ops.md` §9 readiness checklist is complete with evidence |
+v2 removes 15 overlapping v1 files from HEAD (all preserved in git history): `index.md` → folded into `AGENTS.md`; `sad.md` + `sdd.md` → `architecture.md`; `build.md` + `ops.md` → `runbook.md`; `brd.md` + `bpd.md` → `extras/business-brief.md`; `grounding.md` → core invariants in `AGENTS.md`; `flow.md` + `sprint.md` → `prd.md` Feature Map + your issue tracker; `data-model.md`, `api.md`, `evidence.md`, `glossary.md`, `test-plan.md` → replaced by direct code/schema/lockfile pointers. Do **not** overwrite existing project ADRs or verified runtime facts.
 
 ## License
 
-This template is offered without restriction. Use it, modify it, and share it as you see fit.
+Offered without restriction. Use, adapt, and share freely.
