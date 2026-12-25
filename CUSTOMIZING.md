@@ -45,15 +45,17 @@ Never overwrite live reality with blank greenfield assumptions:
 3. Mark inspected features in `docs/prd.md` §1 honestly (`verified` only with a run test/check; `partial` or `unassessed` otherwise).
 4. Keep existing customers, deployments, and known tech debt intact in `docs/runbook.md`.
 5. For every recurring bug or review comment you hit later, **earn a new line** by climbing the Trust Pyramid first: type/boundary → lint rule → test → `AGENTS.md` (last resort).
+6. **Modularity checks on legacy monoliths:** enable size and complexity limits as warnings first, extract one feature module at a time with no behavior change, then switch them to errors.
 
 ---
 
 ## 5. Day-1 CI, `staging`, and Branch Protection
 
-1. Copy `extras/ci-template.yml` → `.github/workflows/ci.yml` and replace the commented install/lint/typecheck/test lines with your repo's real commands. Validate with `actionlint` if installed.
-2. Push `staging` cut from `main` (`git branch staging main && git push -u origin staging`).
-3. Apply branch protection on `main` (and optionally `staging`) using the `gh api` snippet in `docs/git-workflow.md` §4.
-4. Connect `staging` → preview deploy and `main` → production deploy in your hosting dashboard.
+1. Copy `extras/ci-template.yml` → `.github/workflows/ci.yml`, remove the fail-loud guard step, and replace the commented slots with separate `install`, `lint`, `typecheck` (or remove if dynamic), `test`, and `build` steps for your stack. Validate with `actionlint` if installed.
+2. **Before the first feature:** configure your stack's native linter/static checker to enforce the defaults in `docs/architecture.md` §1 (file/function size, complexity, no swallowed errors, strict unhandled async/error check, layer import boundaries, and no unapproved inline rule disables).
+3. Push `staging` cut from `main` (`git branch staging main && git push -u origin staging`).
+4. Apply branch protection on `main` (and optionally `staging`) using the `gh api` snippet in `docs/git-workflow.md` §4.
+5. Connect `staging` → preview deploy and `main` → production deploy in your hosting dashboard.
 
 ---
 

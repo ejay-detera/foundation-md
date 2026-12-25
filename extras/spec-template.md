@@ -12,7 +12,7 @@
 ## 2. Design & Contracts
 
 - **Affected boundaries / ADRs:** [Link matching `docs/adr/` files, or note new ADR needed.]
-- **Files / modules touched:** [List key entry points and shared contracts.]
+- **Files / modules touched:** [Name entry points, feature module, logic module(s), and boundary/I/O adapter functions before coding; mark inapplicable layers `N/A`.]
 - **Data / API shape changes:** [Schema migration, endpoint contract, or `None`.]
 - **High-risk boundary?** `[No | Yes — auth / payment / custody / secrets / destructive migration → stop for human review even on staging PR]`
 
