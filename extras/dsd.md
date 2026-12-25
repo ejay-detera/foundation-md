@@ -6,9 +6,9 @@
 
 ## 1. Surface Brief
 
-| Surface | Mode (`Persuade / Experience / Operate / Read`) | Audience & primary task | One primary action | Success condition |
-|---|---|---|---|---|
-| [SURFACE_1] | [MODE] | [AUDIENCE + TASK] | [PRIMARY_CTA] | [USER_OUTCOME] |
+| Surface | Mode (`Persuade / Experience / Operate / Read`) | Audience & primary task | One primary action | Fixed / scroll / narrow behavior | Success condition |
+|---|---|---|---|---|---|
+| [SURFACE_1] | [MODE] | [AUDIENCE + TASK] | [PRIMARY_CTA] | [FIXED_REGIONS; SCROLL_REGIONS; NARROW_VIEWPORT_CHANGE] | [USER_OUTCOME] |
 
 ## 2. Hard Floor — Anti-Slop Bans (Don't → Do)
 
@@ -52,4 +52,4 @@ Once the anti-slop bans, token discipline, accessibility, and full error/loading
 
 ## 5. Runtime Visual Verification
 
-Before marking UI work complete, verify in a real browser/simulator (Playwright, DevTools, or screenshots) across desktop and compact viewports: zero console/hydration errors, zero broken controls, real loading/error/empty states exercised, and WCAG contrast checked.
+Before marking UI work complete, verify in a real browser/simulator (Playwright, DevTools, or screenshots) across desktop and compact viewports: zero console/hydration errors, zero broken controls, real loading/error/empty states exercised, and WCAG contrast checked. Attach desktop and compact-viewport screenshots to the PR (do not commit binary images to git), and test list, table, or collection surfaces with at least `100` items to verify layout and scrolling hold up.

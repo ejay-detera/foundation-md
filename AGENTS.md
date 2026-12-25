@@ -33,6 +33,8 @@ Optional active skills: `[ACTIVE_SKILLS_OR_NONE]` (all rules below apply even wi
 node scripts/check-docs.mjs --mode=project
 ```
 
+Keep lint, typecheck, test, and build as separate commands and CI steps so a missing script fails loudly instead of passing silently.
+
 ## Repo-Specific Gotchas
 
 - [GOTCHA_1_OR_REMOVE: e.g., generated files not to edit directly, required cwd, custom test runner, dev log path]
@@ -58,6 +60,7 @@ node scripts/check-docs.mjs --mode=project
 6. **Evidence over guesses.** Don't guess pinned library APIs, invent `TBD` product facts, or report unrun checks as passing → inspect lockfiles/installed types/versioned docs, stop and ask on blocking `TBD`s, and report exact command exit statuses.
 7. **Immutable ADR history.** Don't edit accepted ADRs or re-propose rejected options without new evidence → add a new ADR with `supersedes: ADR-NNNN`.
 8. **Secrets & release safety.** Don't put secrets in client-bundled vars (`[CLIENT_PUBLIC_VAR_PREFIX]*`), git, logs, or chat; never run destructive commands or promote `staging` → `main` unapproved → use env/secret stores and ask first.
+9. **No monoliths or bypassed checks.** Don't pile feature logic into entry files or disable lint, complexity, or boundary limits → split into cohesive feature/logic modules and ask before raising a limit.
 
 ## Git & Action Authority
 
