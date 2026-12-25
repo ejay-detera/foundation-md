@@ -5,8 +5,8 @@
 ```mermaid
 flowchart LR
   S0["origin/staging"] -->|"1. Fresh branch per feature"| FB["feat/slug or fix/slug"]
-  FB -->|"2. Checks + commit + push"| PR1["PR -> staging"]
-  PR1 -->|"3. CI green + squash merge"| S1["staging (preview/QA)"]
+  FB -->|"2. Checks + commit + push"| PR1["Auto PR -> staging"]
+  PR1 -->|"3. CI green -> auto squash merge"| S1["staging (preview/QA)"]
   S1 -->|"4. HARD STOP: Ask human first"| G{"Explicit approval?"}
   G -->|"No / wait"| S1
   G -->|"Yes"| PR2["PR staging -> main (merge commit)"]
@@ -17,18 +17,20 @@ flowchart LR
 
 | Branch | Purpose | Deployment | Merge rule |
 |---|---|---|---|
-| `feat/*`, `fix/*`, `chore/*`, `docs/*` | One short-lived branch per feature/fix, cut from `origin/staging` | None | Squash-merge into `staging` via PR; delete branch on merge |
+| `feat/*`, `fix/*`, `chore/*`, `docs/*` | One short-lived branch per feature/fix, cut from `origin/staging` | None | Always pushed; auto PR + CI green + auto squash-merge into `staging`; delete branch on merge |
 | `staging` | Integration & QA preview | Preview / non-prod host | PR + CI required; no direct commits |
 | `main` | Protected production release | Production host | PR + CI + **explicit human approval**; merge commit (never squash) |
 | `hotfix/*` | Urgent prod fix cut from `origin/main` | None | PR to `main` (ask first), then backport PR `main` → `staging` |
 
-## 2. Feature Workflow (One Branch Per Feature → PR to `staging`)
+## 2. Automated Feature Workflow (Branch → Push → PR → Merge to `staging`)
 
-### Step 1 — Cut a fresh branch from `origin/staging`
+Run this sequence end to end for every completed change so no local branch is left unpushed:
+
+### Step 1 — Sync and cut a fresh branch from `origin/staging`
 
 ```bash
-git fetch origin
-git checkout -b feat/<slug> origin/staging
+git fetch origin staging
+git checkout -b <type>/<slug> origin/staging
 ```
 
 ### Step 2 — Local checks & secret guard (before committing)
@@ -41,25 +43,31 @@ git diff --cached --name-only
 - Reject `.env*` (except `.env.example`), `*.pem`, keys, unredacted dumps, and local CLI temp state.
 - Run project lint, typecheck, tests, and `node scripts/check-docs.mjs --mode=project`. Abort on any failure.
 
-### Step 3 — Commit, push, and open PR to `staging`
+### Step 3 — Commit, always push, and auto-open PR to `staging`
 
 ```bash
-git push -u origin feat/<slug>
-gh pr create --base staging --head feat/<slug> --title "feat: <short summary>" --body "<what changed, tests run + exit codes, risks>"
-gh pr checks --watch
+git push -u origin <type>/<slug>
+gh pr create --base staging --head <type>/<slug> --title "<type>: <short summary>" --body "<what changed, tests run + exit codes, risks>"
+gh pr checks --watch --fail-fast
 ```
 
-Use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`). Include `Closes #<issue>` when closing an issue.
+- If GitHub does not attach a `pull_request` run on `staging` (e.g., default branch rules or workflow triggers), dispatch CI explicitly and watch until green:
+  ```bash
+  gh workflow run ci.yml --ref <type>/<slug>
+  gh run watch <run-id> --exit-status
+  ```
+- Use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`). Include `Closes #<issue>` when closing an issue.
 
-### Step 4 — Auto-merge to `staging` (only when safe)
+### Step 4 — Auto-squash-merge to `staging` and sync local `staging`
 
 ```bash
 gh pr merge --squash --delete-branch
+git checkout staging && git pull --ff-only origin staging
 ```
 
-Auto-squash-merge to `staging` is allowed **only when**:
-1. Required CI checks **exist** on the repo and **pass** (no `--admin` bypass, never if CI is missing/skipped).
-2. The PR does **not** touch auth, authorization, secrets, payment/custody boundaries, or destructive DB migrations. If it does, stop with the PR open for human review.
+Auto-squash-merge to `staging` requires:
+1. Required CI checks **exist** on the repo and **pass** (no `--admin` bypass; never merge on CI failure, missing checks, or conflicts).
+2. Optional per-project guard: pause with the PR open for human review when touching auth, authorization, secrets, payment/custody boundaries, or destructive DB migrations.
 
 ## 3. Promotion: `staging` → `main` (ALWAYS ASK FIRST)
 

@@ -64,8 +64,8 @@ node scripts/check-docs.mjs --mode=project
 | Action | Policy |
 |---|---|
 | Read-only inspection, single-file requested edit, non-destructive checks | Run directly |
-| Multi-file feature work | Cut `<type>/<slug>` from `origin/staging` (never commit directly to `staging` or `main`). Run local checks + secret guard, commit, push, open PR to `staging`. |
-| Merge PR into `staging` | Auto-squash-merge **only when CI exists and passes**. Leave open for human review if PR touches auth, payment/custody, secrets, or destructive migrations. |
+| Multi-file feature work | Cut `<type>/<slug>` from `origin/staging` (never commit directly to `staging` or `main`). Run local checks + secret guard, commit, always push, and auto-open PR to `staging`. |
+| Merge PR into `staging` | Auto-squash-merge and sync local `staging` once CI exists and passes (dispatch `ci.yml` if no PR check attaches). Optional per-project guard: leave open for human review on auth, payment/custody, secrets, or destructive migrations. |
 | Promote `staging` → `main`, direct push to `main`/`staging`, force push, history rewrite, irreversible/secret changes | **HARD STOP — ask the user first** with commit log, diff stat, and CI status. |
 
 ## Completion Report
