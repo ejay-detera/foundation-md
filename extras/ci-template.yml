@@ -34,8 +34,20 @@ jobs:
       - name: Validate docs structure
         run: node scripts/check-docs.mjs --mode=project
 
-      # Replace the placeholder step below with your stack's install, lint, typecheck, and test commands.
+      - name: Fail until stack checks are configured
+        run: |
+          echo "Configure separate install, lint, typecheck (or N/A), test, and build steps before merging."
+          exit 1
+
+      # Remove the guard step above once your stack steps below are wired up.
+      # Keep each check as its own step so a missing script fails loudly.
       # - name: Install dependencies
-      #   run: npm ci
-      # - name: Lint, typecheck, and test
-      #   run: npm run lint && npm run typecheck && npm test
+      #   run: <install-command>
+      # - name: Lint
+      #   run: <lint-command>
+      # - name: Typecheck
+      #   run: <typecheck-command-or-remove-if-dynamic>
+      # - name: Test
+      #   run: <test-command>
+      # - name: Build
+      #   run: <build-command>
